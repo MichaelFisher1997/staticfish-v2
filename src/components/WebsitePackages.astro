@@ -1,0 +1,71 @@
+---
+import { Check } from "lucide-react";
+import Button from "./ui/Button.astro";
+import Card from "./ui/Card.astro";
+import Eyebrow from "./ui/Eyebrow.astro";
+import Price from "./ui/Price.astro";
+
+const packages = [
+  {
+    name: "Business website",
+    label: "Core package",
+    summary: "For local businesses, freelancers and small teams who want to turn visitors into enquiries.",
+    price: "website",
+    care: "hosting",
+    includes: [
+      "The core pages your business needs",
+      "Custom design for desktop and mobile",
+      "Contact form and basic search engine setup",
+      "Domain connection and launch support",
+    ],
+  },
+  {
+    name: "Content editing",
+    label: "Optional add-on",
+    summary: "For businesses that regularly change prices, share news or add new services and photos.",
+    price: "editing",
+    care: "editingCare",
+    includes: [
+      "A content management system (CMS)",
+      "Editable pages, prices and images",
+      "Blog or news publishing",
+      "Training so you can make changes yourself",
+    ],
+  },
+] as const;
+---
+
+<section class="wrap section-pad grid items-stretch gap-7 md:grid-cols-2" aria-label="Website packages">
+  {packages.map((item, i) => (
+    <Card pad="lg" class={i === 0 ? "border-2 border-ink" : "bg-secondary"}>
+      <div id={i === 1 ? "add-ons" : undefined} class="flex h-full flex-col items-start">
+        <Eyebrow>{item.label}</Eyebrow>
+        <h2 class="mt-5 text-3xl lg:text-4xl">{item.name}</h2>
+        <p class="mt-4 max-w-md leading-relaxed text-ash">{item.summary}</p>
+        <div class="my-7">
+          <p class="flex flex-wrap items-baseline gap-2">
+            {i === 1 && <span class="font-semibold">From</span>}
+            <strong class="text-5xl font-extrabold tracking-tighter sm:text-6xl">{i === 1 && "+"}<Price item={item.price} /></strong>
+            <span class="font-semibold">{i === 0 ? "one-off" : "on top of the build"}</span>
+          </p>
+          <p class="mt-2 text-ash">
+            {i === 0 ? "Plus " : "Monthly care starts at "}
+            <strong><Price item={item.care} /></strong>
+            {i === 0 ? " for hosting and care" : " in total"}
+          </p>
+        </div>
+        <ul class="mb-10 w-full space-y-3 border-t border-ink/15 pt-6">
+          {item.includes.map(feature => (
+            <li class="flex items-start gap-3 font-medium">
+              <Check className="mt-1 size-4 shrink-0 text-ember" strokeWidth={3} />
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <Button href={i === 0 ? "/contact" : "/contact?project=editing"} class="mt-auto" variant={i === 0 ? "primary" : "secondary"} arrow>
+          {i === 0 ? "Get a quote" : "Ask about editing"}
+        </Button>
+      </div>
+    </Card>
+  ))}
+</section>

@@ -1,32 +1,20 @@
 ---
-import Halftone from './effects/Halftone.astro';
+import Coast from "./Coast.astro";
+import Eyebrow from "./ui/Eyebrow.astro";
 
-interface Props {
-  eyebrow: string;
-  align?: "left" | "center";
-}
-
-const { eyebrow, align = "left" } = Astro.props;
-const centered = align === "center";
+interface Props { eyebrow: string }
+const { eyebrow } = Astro.props;
 ---
+<Coast compact>
+  <section class="pt-28 pb-5 min-[865px]:max-w-[61%] min-[865px]:pt-36 min-[865px]:pb-20 xl:pt-40">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h1 class="mt-5"><slot name="title" /></h1>
+    <div class="mt-5 max-w-xl text-lg leading-relaxed font-medium sm:text-xl"><slot /></div>
+    <slot name="extra" />
+  </section>
+</Coast>
 
-<section class="bg-abyss relative overflow-hidden pt-36 pb-16 lg:pt-44 lg:pb-24">
-  <Halftone />
-  <div class={`relative z-10 mx-auto max-w-7xl px-6 ${centered ? "text-center" : ""}`}>
-    <div class={centered ? "mx-auto max-w-3xl" : "max-w-3xl"}>
-      <p class="eyebrow-pill">
-        <span class="eyebrow-dot"></span>
-        {eyebrow}
-      </p>
-      <h1 class="text-balance mt-7 font-display text-5xl font-bold leading-[1.03] tracking-tight text-bone sm:text-6xl lg:text-7xl">
-        <slot name="title" />
-      </h1>
-      <div class="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">
-        <slot />
-      </div>
-      <slot name="extra" />
-    </div>
-  </div>
-
-  <div class="hero-fade" aria-hidden="true" />
-</section>
+<style>
+  h1 { font-size: clamp(2.85rem, 5.3vw, 5rem); line-height: 1; letter-spacing: -.06em; }
+  h1 :global(.pixel) { font-size: 1.06em; line-height: .9; }
+</style>

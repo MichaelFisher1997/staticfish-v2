@@ -1,0 +1,226 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<div class:list={["harbour", { compact }]}>
+  <div class="sky">
+    <div class="scene">
+      <div class="stars"></div>
+      <div class="sun"></div>
+      <div class="cloud cloud-west"></div>
+      <div class="cloud cloud-high"></div>
+      <div class="cloud cloud-east"></div>
+      <div class="cloud cloud-south"></div>
+      <div class="cloud cloud-low"></div>
+      <div class="hills"></div>
+      <div class="water"></div>
+      <div class="island">
+        <button type="button" data-theme-toggle class="beacon" aria-label="Toggle night at the lighthouse" title="Switch day and night"></button>
+        <div class="glow"></div>
+        <div class="gulls" aria-hidden="true">
+          {[0, 1, 2].map(() => (
+            <svg viewBox="0 0 14 5" fill="currentColor">
+              <path d="M0 0h4v1h2v1h2V1h2V0h4v1h-3v1H9v1H8v1H6V3H5V2H3V1H0z"/>
+            </svg>
+          ))}
+        </div>
+      </div>
+      <div class="boat"></div>
+      {!compact && <div class="jump"><img src="/favicon.svg" width="46" height="32" alt="" /></div>}
+      <div class="glints">
+        {[6, 18, 34, 50, 67, 88, 95].map((left, i) => (
+          <i style={`left:${left}%;top:${(i * 23) % 77}%;animation-delay:-${i * .75}s`}></i>
+        ))}
+      </div>
+    </div>
+    <div class="wrap relative"><slot /></div>
+  </div>
+</div>
+
+<style>
+  .harbour {
+    --unit: clamp(2px, .215vw, 3.4px);
+    --depth: calc(66 * var(--unit));
+    overflow: hidden;
+    background: var(--sea);
+    padding-bottom: var(--depth);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+  .scene > div { position: absolute; }
+  .water, .hills {
+    width: 100%;
+    background-position: center;
+    background-size: 100% 100%;
+  }
+  .hills {
+    bottom: -1px;
+    height: calc(40 * var(--unit));
+    background-image: url('/illustrations/hills.png');
+  }
+  .water {
+    top: 100%;
+    height: var(--depth);
+    background-image: url('/illustrations/water.png');
+  }
+  .water::after {
+    content: '';
+    position: absolute;
+    inset: 65% 0 -1px;
+    background: linear-gradient(transparent, var(--sea));
+  }
+  .island {
+    width: calc(244 * var(--unit));
+    aspect-ratio: 244 / 180;
+    left: 50%;
+    bottom: calc(-38 * var(--unit));
+    background: url('/illustrations/headland.png') center / contain no-repeat;
+  }
+  .boat {
+    width: calc(48 * var(--unit));
+    aspect-ratio: 54 / 42;
+    right: calc(50% - 4 * var(--unit));
+    bottom: calc(-11 * var(--unit));
+    background: url('/illustrations/trawler.png') center / contain no-repeat;
+    animation: bob 4s steps(7) infinite;
+  }
+  .sun {
+    right: 8%;
+    bottom: calc(118 * var(--unit));
+    width: calc(29 * var(--unit));
+    aspect-ratio: 1;
+    background: #fffcdc;
+    clip-path: polygon(33% 0,67% 0,67% 4%,78% 4%,78% 10%,86% 10%,86% 15%,92% 15%,92% 24%,97% 24%,97% 34%,100% 34%,100% 66%,96% 66%,96% 76%,92% 76%,92% 84%,86% 84%,86% 90%,78% 90%,78% 96%,66% 96%,66% 100%,34% 100%,34% 96%,23% 96%,23% 91%,14% 91%,14% 85%,8% 85%,8% 76%,4% 76%,4% 66%,0 66%,0 34%,4% 34%,4% 24%,8% 24%,8% 15%,14% 15%,14% 10%,23% 10%,23% 4%,33% 4%);
+  }
+  .cloud {
+    background: url('/illustrations/cloud-0.png') center / contain no-repeat;
+    aspect-ratio: 195 / 63;
+    animation: drift 30s ease-in-out infinite alternate;
+  }
+  .cloud-east { width: 43%; right: -12%; bottom: 29%; }
+  .cloud-south { width: 32%; left: 43%; bottom: 10%; animation-delay: -12s; }
+  .cloud-west { width: 24%; left: -10%; bottom: 2%; animation-delay: -14s; }
+  .cloud-high {
+    width: 19%;
+    left: 54%;
+    bottom: 73%;
+    background-image: url('/illustrations/cloud-2.png');
+    opacity: .88;
+  }
+  .cloud-low {
+    width: 34%;
+    right: -6%;
+    bottom: 5%;
+    background-image: url('/illustrations/cloud-1.png');
+    animation-delay: -20s;
+  }
+  .gulls { position: absolute; left: 11%; top: 26%; width: 21%; height: 22%; color: #21435c; }
+  .gulls svg { position: absolute; width: 25%; animation: float 6s ease-in-out infinite; }
+  .gulls svg:nth-child(2) { width: 18%; left: 39%; top: 28%; animation-delay: -4s; }
+  .gulls svg:nth-child(3) { width: 14%; left: 68%; top: -6%; animation-delay: -2s; }
+  .glints { width: 100%; top: calc(100% + 6 * var(--unit)); height: calc(24 * var(--unit)); }
+  .jump { top: calc(100% + 10 * var(--unit)); left: 15%; width: 21%; height: calc(30 * var(--unit)); overflow: hidden; translate: 0 -100%; }
+  .jump img {
+    width: calc(13 * var(--unit));
+    position: absolute;
+    top: 101%;
+    animation: leap 14s linear infinite;
+  }
+  @keyframes leap {
+    0%, 85% { left: 0; top: 101%; transform: rotate(-55deg); }
+    89% { left: 22%; top: 36%; transform: rotate(-25deg); }
+    91% { left: 38%; top: 23%; transform: rotate(-5deg); }
+    93% { left: 53%; top: 26%; transform: rotate(13deg); }
+    96% { left: 70%; top: 52%; transform: rotate(40deg); }
+    100% { left: 85%; top: 101%; transform: rotate(60deg); }
+  }
+  i {
+    position: absolute;
+    width: calc(5 * var(--unit));
+    aspect-ratio: 1;
+    background: #fffcee;
+    clip-path: polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+    animation: glint 3.25s steps(4) infinite;
+  }
+  :global(.dark) .water { background-image: url('/illustrations/water-night.png'); }
+  :global(.dark) .hills { background-image: url('/illustrations/hills-night.png'); }
+  :global(.dark) .island { background-image: url('/illustrations/headland-night.png'); }
+  :global(.dark) .boat { filter: brightness(.65); }
+  :global(.dark) .sun { background: #ffffee; }
+  :global(.dark) .gulls { color: #afc8df; }
+  :global(.dark) .cloud { opacity: .16; }
+  :global(.dark) .stars {
+    inset: 0;
+    background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#c6ddff 1px, transparent 1px);
+    background-size: 147px 117px, 95px 76px;
+    mask-image: linear-gradient(120deg, transparent 30%, black 65%);
+  }
+  .beacon {
+    pointer-events: auto;
+    z-index: 1;
+    position: absolute;
+    left: 53.5%;
+    top: 12.5%;
+    width: max(44px, 14%);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+  }
+  .beacon:is(:hover, :focus-visible) + .glow, :global(.dark) .glow {
+    position: absolute;
+    left: 53.5%;
+    top: 12.5%;
+    width: 45%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(circle, #fffcc8 0%, #ffd54b7a 8%, #ff993333 29%, transparent 65%);
+    animation: beacon 5s ease-in-out infinite;
+  }
+  @keyframes drift { to { transform: translateX(4vw); } }
+  @keyframes float { 50% { transform: translate(15%, -50%); } }
+  @keyframes bob { 50% { transform: translateY(4px); } }
+  @keyframes beacon { 50% { opacity: .48; } }
+  @keyframes glint { 0%, 45%, 100% { transform: scale(0); } 65% { transform: scale(1); } }
+
+  .compact { --unit: clamp(1.2px, .137vw, 2.2px); --depth: calc(46 * var(--unit)); }
+  .compact .island { left: 62%; }
+  .compact .boat, .compact .sun, .compact .cloud-high { display: none; }
+  .compact .cloud-south { left: 62%; }
+  .compact .cloud-west { left: -17%; }
+  @media (min-width: 110rem) {
+    .island { left: calc(50% + 1rem); }
+    .sun { right: calc(50% - 47rem); }
+    .compact .island { left: calc(50% + 12rem); }
+  }
+  @media (max-width: 54rem) {
+    .harbour { --unit: clamp(1.45px, .35vw, 2.25px); }
+    .sky { padding-bottom: calc(146 * var(--unit)); }
+    .island { left: auto; right: -3%; }
+    .boat { left: 13%; }
+    .cloud-south { left: -14%; width: 68%; bottom: 6%; }
+    .cloud-east { bottom: 15%; width: 71%; right: -29%; }
+    .cloud-high { display: none; }
+    .cloud-west { left: -12%; bottom: 19%; width: 45%; }
+    .sun { right: 10%; bottom: calc(114 * var(--unit)); }
+    .jump { left: 1%; top: calc(100% + 26 * var(--unit)); }
+    .compact { --unit: 1.18px; }
+    .compact .sky { padding-bottom: 9.5rem; }
+    .compact .island { right: 1%; left: auto; }
+    .compact .boat { display: block; }
+    .compact .cloud-west { bottom: 2%; }
+  }
+  @media (max-width: 35rem) {
+    .harbour:not(.compact) { --unit: .42vw; }
+    .island { right: -16%; }
+    .boat { left: 4%; }
+    .sun { right: 4%; }
+    .cloud-west { bottom: 13%; }
+  }
+</style>

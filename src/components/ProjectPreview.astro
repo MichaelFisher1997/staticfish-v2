@@ -1,0 +1,184 @@
+---
+import { ArrowUpRight, Images, X } from "lucide-react";
+
+interface Props {
+  id: string;
+  name: string;
+  url: string;
+  scene: string;
+  inside: { label: string; image: string; alt: string };
+}
+
+const { id, name, url, scene, inside } = Astro.props;
+const domain = new URL(url).hostname.replace(/^www\./, "");
+const desktop = { label: "Desktop", image: `/portfolio-${id}.png`, alt: `${name} homepage on desktop` };
+const mobile = { label: "Mobile", image: `/portfolio-${id}-mobile.png`, alt: `${name} homepage on mobile` };
+const views = [desktop, mobile, inside];
+---
+
+<div data-project-preview>
+  <button type="button" class="scene" aria-haspopup="dialog" aria-label={`Preview ${name} screenshots`}>
+    <img class="landscape" src={`/illustrations/${scene}.png`} alt="" width="240" height="150" loading="lazy" />
+    <span class="desktop">
+      <span class="browser-bar" aria-hidden="true"><i></i>{domain}</span>
+      <img src={desktop.image} alt={desktop.alt} loading="lazy" />
+    </span>
+    <span class="phone">
+      <img src={mobile.image} alt={mobile.alt} loading="lazy" />
+    </span>
+    <span class="count" aria-hidden="true"><Images size={16} /> {views.length}</span>
+  </button>
+
+  <dialog class="m-auto bg-transparent text-foam" aria-label={`${name} screenshots`}>
+    <div class="viewer">
+      <div class="flex items-center justify-between">
+        <a href={url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xl font-bold hover:underline">
+          {name} <ArrowUpRight size={20} aria-hidden="true" />
+        </a>
+        <form method="dialog">
+          <button class="grid size-11 place-items-center rounded-lg hover:bg-white/15" aria-label="Close preview">
+            <X size={24} />
+          </button>
+        </form>
+      </div>
+      <div class="flex min-h-0 items-center justify-center" data-stage aria-live="polite">
+        <img class="max-h-full rounded-lg" loading="lazy" src={desktop.image} alt={desktop.alt} />
+      </div>
+      <div class="controls" role="group" aria-label="Choose screenshot">
+        {views.map(view => (
+          <button type="button" data-image={view.image} data-alt={view.alt} aria-pressed={view === desktop}>
+            {view.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  for (const preview of document.querySelectorAll("[data-project-preview]")) {
+    const dialog = preview.querySelector("dialog")!;
+    const screen = dialog.querySelector("img")!;
+    const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("[data-image]")];
+    function show(button: HTMLButtonElement) {
+      screen.src = button.dataset.image!;
+      screen.alt = button.dataset.alt!;
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    }
+
+    preview.querySelector(".scene")?.addEventListener("click", () => {
+      show(buttons[matchMedia("(orientation: portrait)").matches ? 1 : 0]);
+      dialog.showModal();
+    });
+    buttons.forEach(button => button.addEventListener("click", () => show(button)));
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog || event.target === dialog.querySelector("[data-stage]")) dialog.close();
+    });
+    dialog.addEventListener("keydown", event => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      const current = buttons.findIndex(item => item.getAttribute("aria-pressed") === "true");
+      const next = current + (event.key === "ArrowRight" ? 1 : -1);
+      const button = buttons[(next + buttons.length) % buttons.length];
+      show(button);
+      button.focus();
+    });
+  }
+</script>
+
+<style>
+  .scene {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #325279;
+    cursor: zoom-in;
+  }
+  .landscape { position: absolute; inset: 0; width: 100%; }
+  .desktop, .phone {
+    position: absolute;
+    background: var(--color-navy);
+    box-shadow: 0 .6cqw 0 #0b223c61, 0 2cqw 4cqw #06183445;
+    transition: transform .35s ease;
+  }
+  .desktop {
+    top: 16%;
+    left: 7%;
+    width: 76%;
+    overflow: hidden;
+    border: .45cqw solid var(--color-navy);
+    border-radius: 1.7cqw;
+  }
+  .desktop img { aspect-ratio: 2.07; object-fit: cover; object-position: top; }
+  .browser-bar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 4.2cqw;
+    background: #f3f6fc;
+    color: var(--color-navy);
+    font: 700 1.65cqw var(--font-mono);
+  }
+  .browser-bar i {
+    position: absolute;
+    left: 2cqw;
+    width: 1.15cqw;
+    aspect-ratio: 1;
+    background: var(--color-coral);
+    box-shadow: 2cqw 0 #ffc454, 4cqw 0 #38b28e;
+    border-radius: 50%;
+  }
+  .phone {
+    width: 18.75%;
+    right: 6.5%;
+    bottom: 10%;
+    padding: .85cqw;
+    border-radius: 2.75cqw;
+    outline: 1px solid #ffffff63;
+  }
+  .phone img { aspect-ratio: 410 / 852; object-fit: cover; object-position: top; border-radius: 2cqw; }
+  .count {
+    position: absolute;
+    left: 3%;
+    bottom: 4.8%;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    background: #081830df;
+    color: white;
+    font: 700 .85rem var(--font-mono);
+    padding: .5rem .7rem;
+    border-radius: .5rem;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .scene:hover .desktop { transform: translateY(-1cqw); }
+    .scene:hover .phone { transform: translateY(-2.25cqw); }
+  }
+  dialog { width: min(94vw, 90rem); max-height: none; max-width: none; }
+  dialog::backdrop { background: #041226f5; backdrop-filter: blur(6px); }
+  .viewer {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: min(94dvh, 65rem);
+    padding: .5rem;
+    gap: clamp(.5rem, 2vh, 1.5rem);
+  }
+  .controls {
+    display: flex;
+    justify-self: center;
+    border-radius: .75rem;
+    padding: .25rem;
+    background: #203750;
+  }
+  .controls button {
+    padding: .75rem clamp(.65rem, 3vw, 1.5rem);
+    font-size: .875rem;
+    font-weight: 700;
+    border-radius: .5rem;
+  }
+  .controls button:hover { background: #325279; }
+  .controls button[aria-pressed="true"] { color: var(--color-navy); background: var(--color-coral); }
+</style>

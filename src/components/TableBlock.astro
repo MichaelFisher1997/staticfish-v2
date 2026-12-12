@@ -35,7 +35,7 @@ const header = hasHeader ? parsedRows[0] : null;
 const dataRows = hasHeader ? parsedRows.slice(2) : parsedRows;
 ---
 
-<div class="my-8 overflow-hidden rounded-lg border border-border">
+<div class="my-8 overflow-x-auto rounded-lg border border-border">
   <table class="w-full text-sm border-collapse">
     {header && (
       <thead>

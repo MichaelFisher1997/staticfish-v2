@@ -1,41 +1,35 @@
 ---
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { cn } from "../../lib/utils";
 
 interface Props {
   href: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "solid";
   size?: "sm" | "md" | "lg";
-  arrow?: boolean;
+  arrow?: boolean | "down";
   class?: string;
   external?: boolean;
 }
 
-const { href, variant = "primary", size = "md", arrow, class: className = "", external = false } = Astro.props;
-
-const showArrow = arrow ?? variant === "primary";
-
+const { href, variant = "primary", size = "md", arrow = variant !== "secondary", class: className, external } = Astro.props;
+const Icon = arrow === "down" ? ArrowDown : ArrowUpRight;
 const sizes = {
-  sm: "px-5 py-2.5 text-[13px]",
-  md: "px-6 py-3.5 text-sm",
-  lg: "px-8 py-4 text-sm",
+  sm: "px-5 py-2.5 text-sm",
+  md: "px-5 py-3 text-[15px]",
+  lg: "px-5 py-3.5 text-[15px] sm:px-7 sm:py-4 sm:text-base",
 };
-
 const variants = {
-  primary: "bg-accent text-accent-foreground hover:brightness-110 active:scale-[0.99]",
-  secondary: "border border-bone/[0.14] bg-transparent text-bone hover:border-bone/30 hover:bg-bone/[0.03] active:scale-[0.99]",
+  primary: "bg-coral text-navy border-navy shadow-[0_3px_0_var(--color-navy)] hover:bg-[#ff895e]",
+  solid: "bg-ink text-background border-ink hover:bg-coral hover:text-navy",
+  secondary: "border-current bg-transparent text-inherit hover:bg-bone/5",
 };
 ---
-
 <a
   href={href}
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
-  class={`group inline-flex items-center gap-2.5 rounded-full font-semibold transition-colors duration-200 ${sizes[size]} ${variants[variant]} ${className}`}
+  class={cn("group inline-flex items-center justify-center gap-3 rounded-lg border-2 font-bold leading-tight transition duration-200 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none", sizes[size], variants[variant], className)}
 >
   <slot />
-  {showArrow && (
-    <span class={`grid h-6 w-6 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${variant === "primary" ? "bg-abyss/10" : "bg-bone/[0.08]"}`}>
-      <ArrowRight className="h-3.5 w-3.5" />
-    </span>
-  )}
+  {arrow && <Icon aria-hidden="true" size={19} strokeWidth={2.4} />}
 </a>

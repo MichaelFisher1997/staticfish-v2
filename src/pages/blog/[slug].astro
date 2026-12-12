@@ -1,401 +1,158 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import Halftone from '../../components/effects/Halftone.astro';
-import Button from '../../components/ui/Button.astro';
-import { sanityClient } from 'sanity:client';
-import { urlFor } from '../../lib/sanity';
-import { PortableText } from 'astro-portabletext';
-import { ArrowLeft, ArrowRight, Calendar, Clock, Twitter, Linkedin, Facebook, Link2 } from 'lucide-react';
-import TableBlock from '../../components/TableBlock.astro';
-import Card from '../../components/ui/Card.astro';
+import { PortableText } from "astro-portabletext";
+import { ArrowLeft, ArrowUpRight, Facebook, Linkedin, Link2, Twitter } from "lucide-react";
+import { sanityClient } from "sanity:client";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import TableBlock from "../../components/TableBlock.astro";
+import { urlFor } from "../../lib/sanity";
 
 export async function getStaticPaths() {
-  const POSTS_QUERY = `*[_type == "post" && defined(slug.current)] {
+  const posts: { slug: string }[] = await sanityClient.fetch(`*[_type == "post" && defined(slug.current)] {
     "slug": slug.current
-  }`;
-  const posts = await sanityClient.fetch(POSTS_QUERY);
-
-  return posts.map((post: any) => ({
-    params: { slug: post.slug },
-  }));
+  }`);
+  return posts.map(({slug}) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
+const post = await sanityClient.fetch(`*[_type == "post" && slug.current == $slug][0] {
+  title, excerpt, mainImage, body, authorName, categories, publishedAt,
+  "estimatedReadingTime": round(length(pt::text(body)) / 5 / 180)
+}`, { slug });
+if (!post) return Astro.redirect("/blog");
 
-const POST_QUERY = `*[_type == "post" && slug.current == $slug][0] {
-  _id,
-  title,
-  slug,
-  excerpt,
-  mainImage,
-  body,
-  authorName,
-  categories,
-  publishedAt,
-  "estimatedReadingTime": round(length(pt::text(body)) / 5 / 180 )
-}`;
+const relatedPosts = await sanityClient.fetch(`*[_type == "post" && slug.current != $slug && defined(slug.current)] | order(publishedAt desc)[0...3] {
+  title, slug, mainImage, publishedAt
+}`, { slug });
 
-const RELATED_QUERY = `*[_type == "post" && slug.current != $slug && defined(slug.current)] | order(publishedAt desc)[0...3] {
-  _id,
-  title,
-  slug,
-  mainImage,
-  publishedAt
-}`;
+const formatDate = (date: string) => new Date(date).toLocaleDateString("en-GB", { dateStyle: "long" });
+const shareUrl = encodeURIComponent(Astro.url.href);
+const networks = [
+  { name: "Twitter", icon: Twitter, href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${shareUrl}` },
+  { name: "LinkedIn", icon: Linkedin, href: `https://www.linkedin.com/shareArticle?mini=true&url=${shareUrl}` },
+  { name: "Facebook", icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}` },
+];
 
-const post = await sanityClient.fetch(POST_QUERY, { slug });
-const relatedPosts = await sanityClient.fetch(RELATED_QUERY, { slug });
-
-if (!post) {
-  return Astro.redirect('/blog');
+// Keep adjacent text blocks together for lists and preserve the order of tables and images.
+type BodyBlock = NonNullable<typeof post.body>[number];
+interface Section {
+  kind: "table" | "text" | "inlineImage";
+  blocks: BodyBlock[];
 }
-
-const formatDate = (dateStr: string) => {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
-};
-
-const portableTextComponents = {
-  block: {
-    normal: TableBlock
-  }
-};
-
-const projectId = '2gr3dh6t';
-const dataset = 'production';
-
-function buildImageUrl(assetRef: string): string {
-  const parts = assetRef.replace('image-', '').split('-');
-  const dimensions = parts[parts.length - 2];
-  const format = parts[parts.length - 1];
-  const id = parts.slice(0, -2).join('-');
-  return `https://cdn.sanity.io/images/${projectId}/${dataset}/${id}-${dimensions}.${format}`;
+const sections: Section[] = [];
+for (const block of post.body ?? []) {
+  const isTable = block._type === "block" && block.style === "normal" &&
+    block.children?.map((child: { text?: string }) => child.text).join("").includes("|");
+  const kind = isTable ? "table" : block._type === "inlineImage" ? "inlineImage" : "text";
+  const last = sections.at(-1);
+  if (kind !== "inlineImage" && last?.kind === kind) last.blocks.push(block);
+  else sections.push({ kind, blocks: [block] });
 }
-
-function processBodyBlocks(blocks: any[]) {
-  if (!blocks) return { processedBlocks: [], inlineImages: [] };
-
-  const inlineImages: any[] = [];
-  const processedBlocks: any[] = [];
-  let currentTable: any[] = [];
-
-  for (const block of blocks) {
-    if (block._type === 'inlineImage') {
-      if (currentTable.length > 0) {
-        processedBlocks.push({
-          _type: 'table',
-          rows: currentTable
-        });
-        currentTable = [];
-      }
-      inlineImages.push(block);
-    } else if (isTableRow(block)) {
-      currentTable.push(block);
-    } else {
-      if (currentTable.length > 0) {
-        processedBlocks.push({
-          _type: 'table',
-          rows: currentTable
-        });
-        currentTable = [];
-      }
-      processedBlocks.push(block);
-    }
-  }
-
-  if (currentTable.length > 0) {
-    processedBlocks.push({
-      _type: 'table',
-      rows: currentTable
-    });
-  }
-
-  return { processedBlocks, inlineImages };
-}
-
-function isTableRow(block: any): boolean {
-  if (block._type !== 'block' || block.style !== 'normal') return false;
-  const text = block.children?.map((child: any) => child.text).join('') || '';
-  return text.includes('|') && text.trim().length > 0;
-}
-
-const { processedBlocks: textBlocks, inlineImages } = processBodyBlocks(post.body);
 ---
 
 <Layout title={`${post.title} | Staticfish Blog`} description={post.excerpt || post.title}>
-  <div class="min-h-screen flex flex-col">
-    <Header />
-
-    <!-- Reading Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-bone/10">
-      <div id="reading-progress" class="h-full transition-all duration-150" style="width: 0%; background: linear-gradient(90deg, #4300ff, #4300ff);"></div>
-    </div>
-
-    <main class="flex-1">
-      <article>
-
-        <!-- Hero Section -->
-        <div class="bg-abyss noise-overlay pt-36 pb-12 lg:pb-16 relative overflow-hidden">
-          <Halftone />
-          <div class="mx-auto max-w-4xl px-6 relative z-10">
-            <div class="mb-8">
-              <a href="/blog" class="inline-flex items-center gap-2 rounded-full border border-bone/15 bg-bone/5 px-5 py-2.5 text-sm font-bold text-slate-200 backdrop-blur transition-all duration-300 hover:bg-bone/10">
-                <ArrowLeft className="h-4 w-4" />
-                Back to Blog
-              </a>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 mb-6">
-              {post.categories && post.categories.length > 0 && (
-                post.categories.map((cat: string) => (
-                  <span class="text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-bone/15 bg-bone/5 text-slate-200">
-                    {cat}
-                  </span>
-                ))
-              )}
-            </div>
-
-            <h1 class="text-balance font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.02] mb-6 text-bone">
-              {post.title}
-            </h1>
-
-            {post.excerpt && (
-              <p class="text-xl lg:text-2xl text-slate-300 leading-relaxed max-w-3xl">
-                {post.excerpt}
-              </p>
-            )}
-
-            <div class="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-bone/10">
-              {post.authorName && (
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-bone font-bold text-sm shadow-lg" style="background: linear-gradient(135deg, #4300ff, #4300ff)">
-                    {post.authorName.split(' ').map((n: string) => n[0]).join('')}
-                  </div>
-                  <div>
-                    <div class="font-semibold text-bone">{post.authorName}</div>
-                    <div class="text-sm text-slate-400">Author</div>
-                  </div>
-                </div>
-              )}
-
-              <div class="flex items-center gap-4 text-sm text-slate-400">
-                {post.publishedAt && (
-                  <span class="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4" />
-                    {formatDate(post.publishedAt)}
-                  </span>
-                )}
-                {post.estimatedReadingTime > 0 && (
-                  <span class="flex items-center gap-1.5">
-                    <Clock className="h-4 w-4" />
-                    {post.estimatedReadingTime} min read
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-          <div class="hero-fade" aria-hidden="true" />
-        </div>
-
-        <!-- Main Image -->
-        {post.mainImage?.asset && (
-          <div class="pb-12 lg:pb-16 pt-12 lg:pt-16">
-            <div class="mx-auto max-w-5xl px-6">
-              <div class="browser-glow relative aspect-video overflow-hidden rounded-[2rem]">
-                <img
-                  src={urlFor(post.mainImage).width(1400).height(788).url()}
-                  alt={post.mainImage.alt || post.title}
-                  class="absolute inset-0 w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        )}
-
-        <!-- Article Content -->
-        <div class="py-8 lg:py-12">
-          <div class="px-6">
-            <Card class="max-w-3xl mx-auto" pad="lg">
-              {(textBlocks.length > 0 || inlineImages.length > 0) && (
-                <div class="article-content prose prose-lg max-w-none
-                  prose-headings:font-display prose-headings:tracking-tight prose-headings:text-bone
-                  prose-headings:scroll-mt-32
-                  prose-h2:text-3xl prose-h2:mt-14 prose-h2:mb-5
-                  prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4 prose-h3:text-sand
-                  prose-p:text-slate-300 prose-p:leading-[1.85] prose-p:text-[1.1rem]
-                  prose-a:text-ember prose-a:font-semibold prose-a:no-underline prose-a:hover:underline
-                  prose-img:rounded-2xl
-                  prose-blockquote:border-l-4 prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-100 prose-blockquote:rounded-r-2xl prose-blockquote:py-1
-                  prose-code:text-sand prose-code:bg-bone/10 prose-code:px-2 prose-code:py-0.5 prose-code:rounded-md prose-code:font-medium prose-code:before:content-none prose-code:after:content-none
-                  prose-pre:bg-black/40 prose-pre:text-slate-100 prose-pre:rounded-2xl prose-pre:border prose-pre:border-bone/10
-                  prose-li:text-slate-300 prose-li:marker:text-ember
-                  prose-strong:text-bone prose-strong:font-semibold
-                  prose-ul:my-6 prose-ol:my-6
-                  prose-hr:border-0 prose-hr:h-px prose-hr:bg-gradient-to-r prose-hr:from-transparent prose-hr:via-bone/25 prose-hr:to-transparent prose-hr:my-12">
-                  {textBlocks.map((block: any) => (
-                    block._type === 'table'
-                      ? <TableBlock rows={block.rows} />
-                      : <PortableText value={[block]} />
-                  ))}
-
-                  {inlineImages.map((img: any) => (
-                    img?.asset?._ref && (
-                    <figure class="my-14 not-prose">
-                      <div class="relative overflow-hidden rounded-3xl border border-bone/10 shadow-lg">
-                        <img
-                          src={`${buildImageUrl(img.asset._ref)}?w=900&q=85`}
-                          alt={img.alt || ''}
-                          class="w-full"
-                          loading="lazy"
-                        />
-                      </div>
-                      {img.caption && (
-                        <figcaption class="mt-4 text-center text-sm text-slate-400">
-                          <span class="inline-flex items-center gap-2">
-                            <span class="w-8 h-px bg-gradient-to-r from-transparent to-accent/70"></span>
-                            {img.caption}
-                            <span class="w-8 h-px bg-gradient-to-l from-transparent to-accent/70"></span>
-                          </span>
-                        </figcaption>
-                      )}
-                    </figure>
-                    )
-                  ))}
-                </div>
-              )}
-            </Card>
+  <Header />
+  <div id="reading-progress" class="fixed inset-x-0 top-0 z-60 h-1 origin-left scale-x-0 bg-coral" aria-hidden="true"></div>
+  <main>
+    <article>
+      <header class="sky">
+        <div class="wrap max-w-5xl pt-28 pb-14 sm:pt-36 sm:pb-20">
+          <a href="/blog" class="mb-9 flex w-fit items-center gap-2 font-bold hover:underline"><ArrowLeft size={18} /> Back to blog</a>
+          {post.categories?.length > 0 && (
+            <p class="mono-label mb-6 text-balance">{post.categories.join(" / ")}</p>
+          )}
+          <h1 class="text-4xl leading-tight tracking-tighter sm:text-5xl lg:text-6xl">{post.title}</h1>
+          {post.excerpt && <p class="mt-6 max-w-3xl text-lg leading-relaxed sm:text-xl">{post.excerpt}</p>}
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+            {post.authorName && <span>{post.authorName}</span>}
+            {post.publishedAt && <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
+            {post.estimatedReadingTime > 0 && <span>{post.estimatedReadingTime} min read</span>}
           </div>
         </div>
-
-        <!-- Share Section -->
-        <div class="py-12">
-          <div class="mx-auto max-w-3xl px-6">
-            <Card class="flex flex-col items-center justify-between gap-6 sm:flex-row">
-              <div class="text-center sm:text-left">
-                <p class="text-sm text-slate-400 mb-1">Enjoyed this article?</p>
-                <p class="font-bold text-bone">Share it with others</p>
-              </div>
-              <div class="flex items-center gap-3">
-                <a
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(Astro.url.href)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex h-11 w-11 items-center justify-center rounded-full bg-bone/10 text-bone transition-all duration-300 hover:bg-[#1DA1F2]"
-                  aria-label="Share on Twitter"
-                >
-                  <Twitter className="h-5 w-5" />
-                </a>
-                <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(Astro.url.href)}&title=${encodeURIComponent(post.title)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex h-11 w-11 items-center justify-center rounded-full bg-bone/10 text-bone transition-all duration-300 hover:bg-[#0A66C2]"
-                  aria-label="Share on LinkedIn"
-                >
-                  <Linkedin className="h-5 w-5" />
-                </a>
-                <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(Astro.url.href)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex h-11 w-11 items-center justify-center rounded-full bg-bone/10 text-bone transition-all duration-300 hover:bg-[#1877F2]"
-                  aria-label="Share on Facebook"
-                >
-                  <Facebook className="h-5 w-5" />
-                </a>
-                <button
-                  class="flex h-11 w-11 items-center justify-center rounded-full text-bone transition-colors duration-300 cursor-pointer"
-                  style="background: linear-gradient(135deg, #4300ff, #4300ff)"
-                  onclick="navigator.clipboard.writeText(window.location.href)"
-                  aria-label="Copy link"
-                >
-                  <Link2 className="h-5 w-5" />
-                </button>
-              </div>
-            </Card>
-          </div>
-        </div>
-      </article>
-
-      <!-- Related Articles -->
-      {relatedPosts.length > 0 && (
-        <section class="py-20 relative overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-b from-transparent via-bone/[0.03] to-transparent" aria-hidden="true"></div>
-          <div class="mx-auto max-w-7xl px-6 relative">
-            <div class="flex items-end justify-between mb-12">
-              <div>
-                <span class="eyebrow-pill"><span class="eyebrow-dot"></span> Continue reading</span>
-                <h2 class="mt-5 font-display text-3xl sm:text-4xl font-bold tracking-tight">
-                  More Articles
-                </h2>
-              </div>
-              <Button href="/blog" variant="secondary" size="sm" class="hidden sm:inline-flex" arrow={false}>View All</Button>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {relatedPosts.map((relatedPost: any) => (
-                <a
-                  href={`/blog/${relatedPost.slug.current}`}
-                  class="card-lift group block overflow-hidden rounded-3xl border border-bone/10 bg-bone/[0.03] backdrop-blur"
-                >
-                  {relatedPost.mainImage?.asset ? (
-                    <div class="aspect-[16/10] relative overflow-hidden">
-                      <img
-                        src={urlFor(relatedPost.mainImage).width(500).height(312).url()}
-                        alt={relatedPost.mainImage.alt || relatedPost.title}
-                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                  ) : (
-                    <div class="dot-pattern aspect-[16/10] relative overflow-hidden bg-bone/[0.02]">
-                      <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Article</span>
-                      </div>
-                    </div>
-                  )}
-
-                  <div class="p-6">
-                    {relatedPost.publishedAt && (
-                      <span class="text-xs font-semibold text-slate-400 mb-2 block">
-                        {formatDate(relatedPost.publishedAt)}
-                      </span>
-                    )}
-                    <h3 class="text-lg font-bold font-display tracking-tight text-bone group-hover:text-sand transition-colors [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">
-                      {relatedPost.title}
-                    </h3>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-ember mt-3 group-hover:gap-2.5 transition-all duration-200">
-                      Read <ArrowRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+      </header>
+      {post.mainImage?.asset && (
+        <img class="wrap mt-12 max-w-5xl rounded-xl" src={urlFor(post.mainImage).width(1400).height(788).url()} alt={post.mainImage.alt || post.title} />
       )}
-    </main>
 
-    <Footer />
-  </div>
+      <div class="wrap max-w-3xl py-14 sm:py-20">
+        <div class="article-content">
+          {sections.map(({ kind, blocks }) => {
+            if (kind === "table") return <TableBlock rows={blocks} />;
+            if (kind === "text") return <PortableText value={blocks} />;
+            const image = blocks[0];
+            return image.asset?._ref && (
+              <figure>
+                <img class="w-full rounded-xl" loading="lazy" src={urlFor(image).width(1100).url()} alt={image.alt || ""} />
+                {image.caption && <figcaption class="mt-3 text-center text-sm">{image.caption}</figcaption>}
+              </figure>
+            );
+          })}
+        </div>
+        <div class="share mt-14 flex flex-wrap items-center gap-3 border-t pt-8">
+          <h2 class="mr-auto w-full text-2xl sm:w-auto">Share this article</h2>
+          {networks.map(({ name, href, icon: Icon }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name}`}><Icon size={18} /></a>
+          ))}
+          <button type="button" id="copy-link" aria-label="Copy link"><Link2 size={18} /></button>
+          <span class="text-sm" id="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </article>
+
+    {relatedPosts.length > 0 && (
+      <section class="section-pad bg-secondary">
+        <div class="wrap">
+          <h2 class="section-title mb-10">More <span class="pixel">articles.</span></h2>
+          <div class="grid gap-8 md:grid-cols-3">
+            {relatedPosts.map((related: typeof post) => (
+              <a class="border-t border-ink/20 pt-6 hover:text-ember" href={`/blog/${related.slug.current}`}>
+                {related.mainImage?.asset && <img class="mb-5 rounded-lg" loading="lazy" src={urlFor(related.mainImage).width(520).height(312).url()} alt={related.mainImage.alt || ""} />}
+                {related.publishedAt && <p class="mb-2 text-sm">{formatDate(related.publishedAt)}</p>}
+                <h3 class="text-xl leading-snug">{related.title}</h3>
+                <ArrowUpRight className="mt-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer />
 </Layout>
 
+<style>
+  .article-content { color: var(--body); font-size: 1.125rem; line-height: 1.85; overflow-wrap: anywhere; }
+  .article-content > :global(* + *) { margin-top: 1.2em; }
+  .article-content :global(h1) { font-size: 2rem; line-height: 1.2; }
+  .article-content :global(:is(h2, h3, h4)) { color: var(--ink); margin-top: 1.75em; line-height: 1.2; }
+  .article-content :global(h2) { font-size: 2rem; }
+  .article-content :global(h3) { font-size: 1.45rem; }
+  .article-content :global(a) { color: var(--link); text-decoration: underline; }
+  .article-content :global(blockquote) { padding-left: 1em; border-left: 4px solid var(--color-coral); font-style: italic; }
+  .article-content :global(ul) { list-style: disc; padding-left: 1.3em; }
+  .article-content :global(ol) { list-style: decimal; padding-left: 1.3em; }
+  .article-content :global(li) { margin-top: .5em; }
+  .article-content :global(code) { font-size: .9em; background: var(--tint); }
+  .share :is(a, button) { display: grid; place-items: center; width: 44px; height: 44px; background: var(--tint); border-radius: .5rem; }
+  .share :is(a, button):hover { background: var(--color-coral); color: var(--color-navy); }
+</style>
+
 <script>
-  const progressBar = document.getElementById('reading-progress');
-
-  function updateProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrollTop / docHeight) * 100;
-    if (progressBar) {
-      progressBar.style.width = `${Math.min(progress, 100)}%`;
+  const progress = document.getElementById("reading-progress")!;
+  const update = () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.scale = `${total > 0 ? Math.min(1, window.scrollY / total) : 0} 1`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+  document.getElementById("copy-link")?.addEventListener("click", async () => {
+    const status = document.getElementById("copy-status")!;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      status.textContent = "Link copied";
+    } catch {
+      status.textContent = "Copy the URL from your address bar";
     }
-  }
-
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
+  });
 </script>

@@ -1,155 +1,43 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaPanel from '../components/CtaPanel.astro';
-import Steps from '../components/Steps.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import Chip from '../components/ui/Chip.astro';
-import { ArrowRight } from 'lucide-react';
-
-const values = [
-  {
-    num: "01", title: "Built for Speed",
-    description: "Every site I build loads fast. I focus on performance because your visitors won't wait around.",
-  },
-  {
-    num: "02", title: "Simple & Reliable",
-    description: "I use modern tools with fewer moving parts. Less to go wrong means less to worry about.",
-  },
-  {
-    num: "03", title: "Clear Pricing",
-    description: "One price upfront. Set monthly fee. No hourly billing, no surprise charges.",
-  }
-];
-
-const expertise = [
-  "Business websites",
-  "SaaS MVPs",
-  "Founder handoff builds",
-  "Managed product builds",
-  "Editable content setups",
-  "Performance & SEO"
-];
+import { ArrowUpRight } from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import Steps from "../components/Steps.astro";
 
 const milestones = [
-  {
-    marker: "2025",
-    title: "Staticfish Founded",
-    description: "Started with a simple idea: help small businesses get online without paying agency prices or wrestling with complex systems."
-  },
-  {
-    marker: "2026",
-    title: "Chattybox Launch",
-    description: "Built and launched a more complex SaaS product, demonstrating that I can handle custom software work when a project needs more than a standard website."
-  },
-  {
-    marker: "2026",
-    title: "Redot Engine Website",
-    description: "Contributed a new website for Redot, an open-source game engine. Pro bono work to support the developer community."
-  }
-];
-
-const facts = [
-  "Based in the UK",
-  "5+ years building",
-  "Solo — you talk to me",
-  "Replies within 24 hours",
+  { marker: "2025", title: "Started Staticfish", description: "I set up my own studio to build small business websites with clear prices and a single point of contact." },
+  { marker: "2026", title: "Launched ChattyBox", description: "I designed, built and launched an AI chatbot that businesses can plug into their websites." },
+  { marker: "2026", title: "Rebuilt the Redot Engine website", description: "I contributed a new website to an open-source game engine, a pro bono project for the developer community." },
 ];
 ---
 
-<Layout title="About Staticfish | Solo Developer for Small Businesses" description="Meet Michael Fisher, the solo developer behind Staticfish. I build straightforward business websites and selected custom software projects.">
-  <div class="min-h-screen flex flex-col">
-    <Header />
-
-    <main class="flex-1">
-      <PageHero eyebrow="About">
-        <span slot="title">One person.<br /><span class="gradient-text-bright">Real craftsmanship.</span></span>
-        I'm Michael Fisher, the solo developer behind Staticfish. No account managers, no junior developers — just me building your website with care and attention.
-      </PageHero>
-
-      <!-- Statement -->
-      <section class="mx-auto max-w-4xl px-6 py-16 lg:py-24">
-          <span class="eyebrow-pill"><span class="eyebrow-dot"></span> Why I started</span>
-          <h2 class="mt-6 font-display text-3xl font-bold leading-tight tracking-tight text-bone sm:text-4xl">
-            Too many small businesses overpay for websites that are slow, hard to update, and expensive to maintain.
-          </h2>
-          <div class="mt-8 grid gap-6 leading-relaxed text-slate-400 sm:grid-cols-2">
-            <p>
-              I've seen too many small businesses overpay for websites that are slow, hard to update, and expensive to maintain. They get locked into contracts for things they don't need.
-            </p>
-            <p>
-              I started Staticfish to offer something simpler: clear business websites, clear pricing, and direct communication with the person building the work. Alongside that, I also build SaaS MVPs for founders who need a real first product.
-            </p>
-          </div>
-          <div class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] border border-bone/10 bg-bone/10 sm:grid-cols-4">
-            {facts.map((fact) => (
-              <div class="flex items-center bg-panel px-5 py-5">
-                <span class="text-[13px] font-semibold leading-snug text-slate-300">{fact}</span>
-              </div>
-            ))}
-          </div>
-      </section>
-
-      <!-- Principles -->
-      <section class="border-y border-bone/[0.07] bg-bone/[0.02] py-16 lg:py-24">
-        <div class="mx-auto max-w-6xl px-6">
-          <SectionHeading eyebrow="How I work">
-            <span slot="title">My principles.</span>
-          </SectionHeading>
-          <div class="grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-bone/10">
-            {values.map((value, i) => (
-              <div class="sm:px-8 sm:first:pl-0 sm:last:pr-0">
-                <p class="font-display text-sm font-bold tracking-widest text-ember">{value.num}</p>
-                <h3 class="mt-5 font-display text-lg font-bold tracking-tight text-bone">{value.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-slate-400">{value.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <!-- Founder -->
-      <section class="mx-auto max-w-4xl px-6 py-16 lg:py-24">
-          <div class="flex flex-col gap-6 border-y border-bone/10 py-10 sm:flex-row sm:items-start sm:gap-8">
-            <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-bone/15 bg-bone/[0.06] font-display text-xl font-bold text-bone">
-              MF
-            </span>
-            <div>
-              <h3 class="font-display text-2xl font-bold tracking-tight text-bone">Michael Fisher</h3>
-              <p class="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Founder & Developer</p>
-              <p class="mt-4 max-w-2xl leading-relaxed text-slate-400">
-                I've spent years building everything from straightforward websites to SaaS products and more involved software builds.
-                Staticfish is positioned mainly around business websites, but SaaS MVP work is still a real specialism for me when the right project comes along.
-              </p>
-              <div class="mt-5 flex flex-wrap gap-2">
-                {expertise.map((skill) => (
-                  <Chip>{skill}</Chip>
-                ))}
-              </div>
-            </div>
-          </div>
-        <div class="mt-16">
-            <span class="eyebrow-pill"><span class="eyebrow-dot"></span> The journey</span>
-            <h2 class="mb-10 mt-5 font-display text-3xl font-bold tracking-tight text-bone sm:text-4xl">So far.</h2>
-          <Steps items={milestones} />
-        </div>
-          <a href="/portfolio" class="group mt-12 inline-flex items-center gap-2 text-sm font-bold text-bone">
-            <span class="link-underline">See the proof in the work</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
-      </section>
-
-      <CtaPanel
-        eyebrow="Ready?"
-        title="Let's work"
-        highlight="together."
-        description="If you need a business website, or you have a more specific software problem to solve, I'd love to hear about it."
-        primary={{ href: "/contact", label: "Start Your Project" }}
-        secondary={{ href: "/portfolio", label: "See My Work" }}
-      />
-    </main>
-    <Footer />
-  </div>
+<Layout title="About Michael Fisher | Staticfish" description="Meet Michael Fisher, the independent UK designer and developer behind Staticfish.">
+  <Header />
+  <main>
+    <PageHero eyebrow="About Staticfish">
+      <span slot="title">Hi, I’m <span class="pixel">Michael.</span></span>
+      I’m Michael Fisher, the UK-based designer and developer behind Staticfish. From our first email to launch day, you’ll work directly with me.
+    </PageHero>
+    <section class="wrap section-pad grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
+      <h2 class="section-title">Why I started<br />Staticfish<span class="text-coral">.</span></h2>
+      <div class="space-y-5 text-lg leading-relaxed text-ash">
+        <p>I kept seeing small businesses pay for complicated websites they couldn’t update. Even changing a price or replacing a photo meant another bill.</p>
+        <p>So I start by asking what you’ll actually do with your website. If your services rarely change, I can build a simple, fast site and look after it for you. If you publish news every week, I’ll give you an editor and teach you to use it.</p>
+        <p>In more than five years of building for the web, I’ve also worked on dashboards, client portals and software products. I take on a few of those projects alongside my website work.</p>
+        <a class="text-link text-ink" href="/services">Explore my services <ArrowUpRight size={18} /></a>
+      </div>
+    </section>
+    <section class="wrap grid items-start gap-10 pb-20 lg:grid-cols-[1fr_1.6fr] lg:pb-28">
+      <div>
+        <h2 class="section-title">The story <span class="pixel">so far.</span></h2>
+        <a class="text-link mt-6" href="/portfolio">See the work <ArrowUpRight size={18} /></a>
+      </div>
+      <Steps items={milestones} />
+    </section>
+    <CtaPanel title="Let’s work" highlight="together." primary={{ href: "/contact", label: "Start a project" }} />
+  </main>
+  <Footer />
 </Layout>
