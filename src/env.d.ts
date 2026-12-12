@@ -1,7 +1,13 @@
 /// <reference types="astro/client" />
 
 interface ImportMetaEnv {
-  readonly PUBLIC_CHATTYBOX_KEY: string;
+  readonly PUBLIC_CHATTYBOX_KEY?: string;
+}
+
+interface Window {
+  ChattyBox?: {
+    setTheme?: (theme: "light" | "dark" | null) => boolean;
+  };
 }
 
 interface ImportMeta {

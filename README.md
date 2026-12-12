@@ -32,6 +32,27 @@ TO_EMAIL=your-email@example.com
 FROM_EMAIL=noreply@yourdomain.com
 ```
 
+#### ChattyBox
+
+Set `PUBLIC_CHATTYBOX_KEY` to the **public widget key** at build time to show
+the chat. Leave it empty to run without chat. The lighthouse and header theme
+controls also switch the widget palette.
+
+Edit `chattybox.config.json` and validate it without credentials:
+
+```bash
+bunx --bun @openstaticfish/chattybox-cli@0.3.3 validate
+```
+
+The ChattyBox workflow validates pull requests. Changes to the config on
+`main` deploy after the icon at `widget.icon.url` matches its file under
+`public/`. Only the deploy step reads the GitHub Actions secret
+`CHATTYBOX_DEPLOY_TOKEN` and variable `CHATTYBOX_API_URL`.
+
+Each deployment replaces the managed settings and starts a new crawl of
+`https://staticfish.co.uk/`. Keep assistant and crawl settings in the config.
+Don't deploy to `preview` for testing: it shares the production widget.
+
 #### Using Docker
 ```bash
 # Build and run with Docker

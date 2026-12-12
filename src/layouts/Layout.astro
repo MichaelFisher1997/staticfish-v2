@@ -1,4 +1,5 @@
 ---
+import { chattybox } from '../lib/chattybox';
 import '../styles/global.css';
 
 export interface Props {
@@ -7,8 +8,6 @@ export interface Props {
 }
 
 const { title, description = "Professional web development for small businesses. Fixed pricing, fast delivery, no hidden costs." } = Astro.props;
-
-const chattyboxKey = import.meta.env.PUBLIC_CHATTYBOX_KEY;
 ---
 
 <!doctype html>
@@ -46,10 +45,11 @@ const chattyboxKey = import.meta.env.PUBLIC_CHATTYBOX_KEY;
       })();
     </script>
     <title>{title}</title>
-    {chattyboxKey && <script is:inline
-      src="https://chattybox.ai/widget.js"
-      data-api-key={chattyboxKey}
-      data-api-url="https://adorable-woodpecker-629.convex.site/chat"
+    {chattybox && <script is:inline
+      src={chattybox.script}
+      data-chattybox-widget="true"
+      data-api-key={chattybox.key}
+      data-api-url={`${chattybox.apiOrigin}/chat`}
       async
     ></script>}
   </head>
@@ -108,9 +108,16 @@ const chattyboxKey = import.meta.env.PUBLIC_CHATTYBOX_KEY;
 
       function initThemeToggle() {
         const buttons = document.querySelectorAll("[data-theme-toggle]");
+        const widget = document.querySelector<HTMLScriptElement>("script[data-chattybox-widget]");
         const sync = (dark: boolean) => {
           buttons.forEach(button => button.setAttribute("aria-pressed", String(dark)));
           document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#071831" : "#a9dbfc");
+          if (widget) {
+            // The async loader may still be downloading, or already have an open chat.
+            const theme = dark ? "dark" : "light";
+            widget.dataset.theme = theme;
+            window.ChattyBox?.setTheme?.(theme);
+          }
         };
         sync(document.documentElement.classList.contains("dark"));
         function toggleTheme() {
