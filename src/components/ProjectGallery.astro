@@ -27,6 +27,17 @@ const projects = [
     detail: "Visitors get a short answer with links to the original pages. Behind the scenes, teams can choose what the chatbot reads and customise how it looks.",
     inside: { label: "Docs", image: "/portfolio-chattybox-docs.png", alt: "The ChattyBox guide to adding a chatbot to a website" },
   },
+  {
+    id: "portyard",
+    name: "Portyard",
+    url: "https://portyard.app/",
+    scene: "sunset",
+    category: "Developer tools",
+    summary: "A deployment platform for developers who want to take their Docker Compose setup from laptop to production.",
+    description: "I built Portyard’s website to show developers how the Docker Compose file they use locally translates into a live app.",
+    detail: "An interactive example follows a web app, an API and a background worker from source to production. Developers can see which services get a public address and which stay on the private network.",
+    inside: { label: "Deploy plan", image: "/portfolio-portyard-plan.png", alt: "Portyard’s three deployment steps and example Docker Compose services" },
+  },
 ];
 const Heading = detailed ? "h2" : "h3";
 ---
@@ -69,9 +80,15 @@ const Heading = detailed ? "h2" : "h3";
   article:nth-child(even) .eyebrow-dot { background: #7da8ff; }
   .detailed :global(h2) { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
   .detailed article + article { border-top: 1px solid var(--line); padding-top: 3.5rem; }
-  @media (min-width: 48rem) {
+  @media (48rem <= width < 68rem) {
     .gallery:not(.detailed) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery:not(.detailed) article:last-child:nth-child(odd) { grid-column: 1 / -1; width: 48%; justify-self: center; }
+  }
+  @media (min-width: 48rem) {
     article { gap: 2rem; }
+  }
+  @media (min-width: 68rem) {
+    .gallery:not(.detailed) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 60rem) {
     .detailed article { grid-template-columns: 1.52fr 1fr; align-items: center; gap: min(6vw, 6rem); }
