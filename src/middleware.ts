@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { chattybox } from './lib/chattybox';
 
 // Generate a secure random nonce for CSP
 function generateNonce(): string {
@@ -53,12 +54,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
     'Permissions-Policy': 'geolocation=(), midi=(), sync-xhr=(), microphone=(), camera=(), magnetometer=(), gyroscope=(), fullscreen=(), payment=()',
     'Content-Security-Policy': [
       `default-src 'self';`,
-      `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.googletagmanager.com;`,
+      `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.googletagmanager.com${chattybox ? ` ${chattybox.script}` : ''};`,
       `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;`,
-      `img-src 'self' data: https://cdn.sanity.io;`,
+      `img-src 'self' data: https://cdn.sanity.io${chattybox ? ` ${chattybox.icon}` : ''};`,
       `font-src 'self' https://fonts.gstatic.com;`,
       `frame-src https://challenges.cloudflare.com;`,
-      `connect-src 'self' https://challenges.cloudflare.com https://*.sanity.io;`,
+      `connect-src 'self' https://challenges.cloudflare.com https://*.sanity.io${chattybox ? ` ${chattybox.apiOrigin}` : ''};`,
       `object-src 'none';`,
       `base-uri 'self';`
     ].join(' '),

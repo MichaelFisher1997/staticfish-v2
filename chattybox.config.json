@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1",
+  "assistant": {
+    "name": "Staticfish",
+    "promptProfile": "default"
+  },
+  "knowledge": {
+    "sources": [
+      {
+        "type": "website",
+        "url": "https://staticfish.co.uk/",
+        "mode": "crawl",
+        "autoRescrape": false
+      }
+    ]
+  },
+  "runtime": {
+    "localeMode": "auto",
+    "defaultLocale": "en",
+    "allowLocaleOverride": true
+  },
+  "widget": {
+    "enabled": true,
+    "position": "bottom-right",
+    "headerTitle": "Ask Staticfish",
+    "welcomeMessage": "Hi! I’m the Staticfish assistant. Ask me about pricing, timelines or how to start a project.",
+    "icon": {
+      "type": "url",
+      "url": "https://staticfish.co.uk/illustrations/staticfish-chat.png",
+      "size": "medium"
+    },
+    "theme": {
+      "primaryColor": "#FF7046",
+      "backgroundColor": "#0D2138",
+      "textColor": "#F1F7FF",
+      "light": {
+        "backgroundColor": "#F7FBFD",
+        "textColor": "#0B223C"
+      },
+      "dark": {
+        "backgroundColor": "#0D2138",
+        "textColor": "#F1F7FF"
+      }
+    }
+  }
+}

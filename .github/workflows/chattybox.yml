@@ -1,0 +1,54 @@
+name: ChattyBox
+
+on:
+  pull_request:
+    paths:
+      - chattybox.config.json
+      - .github/workflows/chattybox.yml
+  push:
+    branches: [main]
+    paths: [chattybox.config.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chattybox-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CHATTYBOX_CLI: "@openstaticfish/chattybox-cli@0.3.3"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - name: Validate configuration
+        run: bunx --bun "$CHATTYBOX_CLI" validate
+
+      # Pages publishes separately and can return the homepage for a missing asset.
+      - name: Check the live icon before switching the widget
+        if: github.event_name == 'push'
+        run: |
+          url=$(jq -r '.widget.icon.url' chattybox.config.json)
+          icon="public/${url#https://staticfish.co.uk/}"
+          test -f "$icon"
+          for attempt in {1..24}; do
+            if curl -fsS --max-time 10 "$url?check=$GITHUB_SHA-$attempt" | cmp -s "$icon" -; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The live ChattyBox icon does not match the checked-in image."
+          exit 1
+
+      - name: Deploy production configuration
+        if: github.event_name == 'push'
+        env:
+          CHATTYBOX_API_URL: ${{ vars.CHATTYBOX_API_URL }}
+          CHATTYBOX_DEPLOY_TOKEN: ${{ secrets.CHATTYBOX_DEPLOY_TOKEN }}
+        run: bunx --bun "$CHATTYBOX_CLI" deploy --environment production
