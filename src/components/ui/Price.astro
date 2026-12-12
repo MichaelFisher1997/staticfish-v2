@@ -1,0 +1,9 @@
+---
+const amounts = { website: 599, hosting: 25, editing: 800, editingCare: 50 };
+interface Props {
+  item: keyof typeof amounts;
+}
+const { item } = Astro.props;
+const monthly = item === "hosting" || item === "editingCare";
+---
+<span><span data-price-gbp={amounts[item]}>£{amounts[item]}</span>{monthly && "/month"}</span>

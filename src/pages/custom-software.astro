@@ -1,187 +1,71 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Button from '../components/ui/Button.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import Card from '../components/ui/Card.astro';
-import Footer from '../components/Footer.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaPanel from '../components/CtaPanel.astro';
-import Steps from '../components/Steps.astro';
-import { Check, X } from 'lucide-react';
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import Steps from "../components/Steps.astro";
+import Button from "../components/ui/Button.astro";
+import Card from "../components/ui/Card.astro";
 
 const softwareTypes = [
-  {
-    num: '01', title: 'SaaS MVPs',
-    description: 'The core offer here: turning a product idea into a real first version without wasting months building the wrong thing.',
-  },
-  {
-    num: '02', title: 'Founder Dashboards',
-    description: 'Admin areas, internal tools, and operational dashboards that help founders actually run the product from day one.',
-  },
-  {
-    num: '03', title: 'Client Portals',
-    description: 'Private areas where users can log in, view information, submit data, and work through a service or workflow.',
-  },
-  {
-    num: '04', title: 'Product Workflows',
-    description: 'Onboarding flows, approvals, bookings, submissions, and other product logic that turns an idea into a working service.',
-  }
+  { title: "SaaS products", description: "A first release with the features your earliest customers need to try your product and give you feedback." },
+  { title: "Founder dashboards", description: "Admin tools for managing accounts, tracking activity and running the day-to-day side of a product." },
+  { title: "Client portals", description: "Private areas where customers can log in, share details, submit requests and follow progress." },
+  { title: "Workflows", description: "Onboarding, approvals and booking systems that take repetitive tasks off your hands." },
 ];
-
-const deliveryModels = [
-  {
-    title: 'Build and handoff',
-    description: 'I build the MVP, structure the repo properly, document the setup, and hand it over cleanly to you or your team.',
-  },
-  {
-    title: 'Built and managed in-house',
-    description: 'I build and continue handling the technical side so you can focus on customers, sales, and running the business.',
-  }
-];
-
-const goodFit = [
-  'You want to launch an MVP, not spend six months planning a massive platform',
-  'You can describe the first version and the core user journey clearly enough to build',
-  'You want one experienced technical partner to move quickly without unnecessary layers',
-  'You would rather get live, learn from users, and iterate than overbuild up front'
-];
-
-const notTypical = [
-  'You want a huge enterprise platform from day one',
-  'You need a full in-house product team immediately',
-  'The product idea is still too vague to define the first version',
-  'You only need a normal brochure website rather than software'
-];
-
-const processSteps = [
-  {
-    marker: '01',
-    title: 'Define the MVP',
-    description: 'We work out what the first usable version actually needs, what can wait, and what the core workflow is.'
-  },
-  {
-    marker: '02',
-    title: 'Direction and scope',
-    description: 'I map the product direction, key screens, and technical approach so we are aligned before the full build starts.'
-  },
-  {
-    marker: '03',
-    title: 'Build the product',
-    description: 'I build the MVP in stages, keeping it grounded in the business goal rather than piling on unnecessary features.'
-  },
-  {
-    marker: '04',
-    title: 'Handoff or manage',
-    description: 'Once the MVP is ready, I either hand over the repo cleanly or continue managing the technical side in-house for you.'
-  }
+const steps = [
+  { marker: "01", title: "Define the first release", description: "We’ll decide what users need to achieve, what that means for the product and what can wait." },
+  { marker: "02", title: "Plan the experience", description: "I’ll map the screens, how people move between them and how the software will work behind the scenes." },
+  { marker: "03", title: "Build and test", description: "I’ll build in stages so we can review the software together, test real tasks and make changes before release." },
+  { marker: "04", title: "Launch and learn", description: "We’ll get it in front of customers and use their feedback to decide what comes next." },
 ];
 ---
 
-<Layout title="Custom Software | Staticfish" description="SaaS MVP development for founders who need a real first product, not just a landing page or prototype.">
-  <div class="min-h-screen flex flex-col">
-    <Header />
-
-    <main class="flex-1">
-      <PageHero eyebrow="SaaS MVP Development">
-        <span slot="title">Build the first <span class="gradient-text-bright">real version</span> of the product.</span>
-        This is actually what I specialise in most: building SaaS MVPs and early product versions that get an idea into the real world quickly and properly.
-        <span slot="extra">
-          <span class="mt-4 block max-w-2xl text-base text-slate-400">
-            It is not the main service I market on Staticfish, but if you need a real product rather than a brochure site or loose prototype, this is the work I am strongest at.
-          </span>
-          <span class="mt-8 flex flex-wrap gap-4">
-            <Button href="/contact" size="lg">Talk About Your MVP</Button>
-            <Button href="/services" variant="secondary" size="lg" arrow={false}>Just need a website?</Button>
-          </span>
-        </span>
-      </PageHero>
-
-      <!-- What I build -->
-      <section class="mx-auto max-w-6xl px-6 py-16 lg:py-24">
-        <SectionHeading eyebrow="What I build">
-          <span slot="title">MVP-first <span class="serif-accent font-normal">product work.</span></span>
-          The goal is not to build everything at once. The goal is to build the first version that is strong enough to launch, test with real users, and improve from there.
-        </SectionHeading>
-        <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2">
-          {softwareTypes.map((item, i) => (
-            <div class="border-t border-bone/10 pt-8">
-              <p class="font-display text-sm font-bold tracking-widest text-ember">{item.num}</p>
-              <h3 class="mt-5 font-display text-xl font-bold tracking-tight text-bone">{item.title}</h3>
-              <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-400">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- Delivery -->
-      <section class="border-y border-bone/[0.07] bg-bone/[0.02] py-16 lg:py-24">
-        <div class="mx-auto max-w-6xl px-6">
-          <SectionHeading eyebrow="Delivery model">
-            <span slot="title">Two ways I can <span class="serif-accent font-normal">deliver it.</span></span>
-            Some founders want the repo handed over once the MVP is ready. Others want me to stay on the technical side while they focus on customers, growth, and running the business.
-          </SectionHeading>
-          <div class="grid gap-6 lg:grid-cols-2">
-            {deliveryModels.map((item, i) => (
-              <Card>
-                <h3 class="font-display text-2xl font-bold tracking-tight text-bone">{item.title}</h3>
-                <p class="mt-2.5 leading-relaxed text-slate-400">{item.description}</p>
-              </Card>
-            ))}
+<Layout title="Custom software | Staticfish" description="SaaS MVP development for founders, including dashboards, client portals and custom workflows.">
+  <Header />
+  <main>
+    <PageHero eyebrow="For founders">
+      <span slot="title">Custom <span class="pixel">software.</span></span>
+      Have a product in mind? I’ll help you decide what belongs in the first release and build a working version for your customers.
+      <div slot="extra" class="mt-7 flex flex-wrap gap-4">
+        <Button href="/contact?project=software">Discuss a product</Button>
+        <Button href="/services" variant="secondary">Website services</Button>
+      </div>
+    </PageHero>
+    <section class="wrap section-pad">
+      <h2 class="section-title mb-12">What I build<span class="text-coral">.</span></h2>
+      <div class="grid gap-10 sm:grid-cols-2">
+        {softwareTypes.map((item, i) => (
+          <div class="border-t pt-7">
+            <p class="pixel text-3xl text-ember">0{i+1}</p>
+            <h3 class="mt-4 text-2xl">{item.title}</h3>
+            <p class="mt-2 max-w-lg leading-relaxed text-ash">{item.description}</p>
           </div>
-        </div>
-      </section>
-
-      <!-- Fit -->
-      <section class="mx-auto max-w-6xl px-6 py-16 lg:py-24">
-        <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-              <span class="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">
-                Good fit
-              </span>
-              <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-bone">Good fit if...</h2>
-            <ul class="mt-6 divide-y divide-bone/10 border-y border-bone/10">
-              {goodFit.map((item) => (
-                <li class="flex items-start gap-3 py-4">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" strokeWidth={3} />
-                  <span class="text-[15px] leading-relaxed text-slate-300">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-              <span class="inline-flex items-center rounded-full border border-bone/15 bg-bone/5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                Not typical
-              </span>
-              <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-bone">Probably not the right fit if...</h2>
-            <ul class="mt-6 divide-y divide-bone/10 border-y border-bone/10">
-              {notTypical.map((item) => (
-                <li class="flex items-start gap-3 py-4">
-                  <X className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" strokeWidth={3} />
-                  <span class="text-[15px] leading-relaxed text-slate-400">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Process -->
-      <section class="mx-auto max-w-4xl px-6 pb-20 lg:pb-28">
-          <span class="eyebrow-pill"><span class="eyebrow-dot"></span> Process</span>
-          <h2 class="mb-10 mt-5 font-display text-3xl font-bold tracking-tight text-bone sm:text-4xl">How SaaS MVP projects work.</h2>
-        <Steps items={processSteps} />
-      </section>
-
-      <CtaPanel
-        eyebrow="Next step"
-        title="Need help turning an idea into a"
-        highlight="real MVP?"
-        description="Send me the product idea, the core user flow, and what version one needs to do. I will tell you whether it makes sense as a real MVP and whether it is better as a handoff build or something I continue managing with you."
-        primary={{ href: "/contact", label: "Talk About Your MVP" }}
-      />
-    </main>
-
-    <Footer />
-  </div>
+        ))}
+      </div>
+    </section>
+    <section class="wrap grid items-start gap-10 pb-20 lg:grid-cols-[1fr_2fr] lg:pb-28">
+      <div>
+        <h2 class="section-title mb-5">The process<span class="text-coral">.</span></h2>
+        <p class="text-lg leading-relaxed text-ash">I work best with founders who can describe their first customer and the problem they need to solve. Large enterprise builds that need a full team aren’t a good fit.</p>
+      </div>
+      <Steps items={steps} />
+    </section>
+    <section class="wrap pb-20">
+      <h2 class="section-title mb-10">After <span class="pixel">launch.</span></h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <Card>
+          <h3 class="text-2xl">Handover to your team</h3>
+          <p class="mt-3 leading-relaxed text-ash">You get the source code, setup instructions and documentation your team needs to run the product.</p>
+        </Card>
+        <Card>
+          <h3 class="text-2xl">Ongoing management</h3>
+          <p class="mt-3 leading-relaxed text-ash">I keep the technical side running while you focus on your customers and growing the business.</p>
+        </Card>
+      </div>
+    </section>
+    <CtaPanel title="Ready to" highlight="build?" description="Tell me who the product is for and what they need to do. I’ll suggest a scope and quote for the first release." primary={{ href: "/contact?project=software", label: "Tell me about your idea" }} />
+  </main>
+  <Footer />
 </Layout>

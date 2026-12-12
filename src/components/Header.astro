@@ -2,55 +2,58 @@
 import { BrandLockup } from "./BrandMark";
 import MobileMenu from "./MobileMenu";
 import Button from "./ui/Button.astro";
-import { Moon, Sun } from "lucide-react";
 
 const navigation = [
-  { name: "Websites", href: "/services" },
-  { name: "Pricing", href: "/pricing" },
   { name: "Work", href: "/portfolio" },
+  { name: "Services", href: "/services" },
+  { name: "Pricing", href: "/pricing" },
   { name: "About", href: "/about" },
+  { name: "Blog", href: "/blog" },
 ];
-
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, "");
 ---
 
-<header id="site-nav" class="fixed top-0 left-0 right-0 z-50 w-full">
-  <div class="nav-shell">
-    <nav class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-6">
-      <a href="/" class="group flex shrink-0 items-center" aria-label="Staticfish home">
-        <BrandLockup markClassName="transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3" />
-      </a>
-
-      <div class="hidden items-center gap-1 md:flex">
-        {navigation.map((item) => (
-          <a
-            href={item.href}
-            class={`nav-link rounded-full px-4 py-2 text-[15px] font-semibold transition-all duration-300 ${
-              currentPath === item.href ? "active-link text-bone" : ""
-            }`}
-          >
-            {item.name}
-          </a>
-        ))}
-      </div>
-
-      <div class="flex items-center gap-3">
-        <button
-          id="theme-toggle"
-          type="button"
-          aria-label="Toggle dark mode"
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-bone/[0.14] text-ash transition-colors duration-200 hover:border-bone/30 hover:text-bone"
-        >
-          <Sun className="theme-toggle-sun h-[18px] w-[18px]" />
-          <Moon className="theme-toggle-moon h-[18px] w-[18px]" />
-        </button>
-        <div class="hidden md:block">
-          <Button href="/contact" size="sm">Get a Quote</Button>
-        </div>
-        <div class="md:hidden">
-          <MobileMenu navigation={navigation} currentPath={currentPath} client:load />
-        </div>
-      </div>
-    </nav>
-  </div>
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50">
+  <nav class="wrap flex items-center justify-between" aria-label="Main">
+    <a href="/" class="group flex items-center" aria-label="Staticfish home">
+      <BrandLockup markClassName="transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6" />
+    </a>
+    <div class="hidden items-center gap-6 lg:flex xl:gap-10">
+      {navigation.map(({ name, href }) => (
+        <a href={href} class="nav-link" aria-current={currentPath === href ? "page" : undefined}>{name}</a>
+      ))}
+    </div>
+    <div class="flex items-center gap-3 sm:gap-5">
+      <button id="theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode" title="Switch day and night" class="grid size-10 place-items-center rounded-lg transition-colors hover:bg-bone/10">
+        <svg class="theme-toggle-moon size-6" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5 1h4v2H7v4h2v2h4V7h2v4h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2zm0 3H4v2H3v4h2v2h1v1h4v-1h2v-1H8V9H6V8H5Z"/>
+          <path d="M12 0h1v2h2v1h-2v2h-1V3h-2V2h2Z"/>
+        </svg>
+        <svg class="theme-toggle-sun size-6" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1Z"/>
+        </svg>
+      </button>
+      <div class="hidden sm:block"><Button href="/contact" variant="solid" size="sm">Let’s talk</Button></div>
+      <MobileMenu navigation={navigation} currentPath={currentPath} client:load />
+    </div>
+  </nav>
 </header>
+
+<style>
+  header { transition: background-color .2s; }
+  nav { height: clamp(4.5rem, 7vw, 6.5rem); transition: height .2s; }
+  .is-scrolled { background: var(--page); box-shadow: 0 1px 0 var(--line); }
+  .is-scrolled nav { height: 4.5rem; }
+  .nav-link { position: relative; font-weight: 650; font-size: 1rem; padding-block: .65rem; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 .25rem;
+    height: 3px;
+    background: var(--color-coral);
+    transform: scaleX(0);
+    transition: transform .2s;
+  }
+  .nav-link:is(:hover, [aria-current])::after { transform: scaleX(1); }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+</style>

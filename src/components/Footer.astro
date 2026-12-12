@@ -1,94 +1,49 @@
 ---
-import { BrandLockup } from "./BrandMark";
-import Scramble from "./effects/Scramble";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { BrandLockup } from "./BrandMark";
 
-const columns = [
-  {
-    title: "Navigate",
-    links: [
-      { name: "Websites", href: "/services" },
-      { name: "Pricing", href: "/pricing" },
-      { name: "Work", href: "/portfolio" },
-      { name: "About", href: "/about" },
-      { name: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "More",
-    links: [
-      { name: "Custom Software", href: "/custom-software" },
-      { name: "Blog", href: "/blog" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { name: "Privacy", href: "/privacy" },
-      { name: "Terms", href: "/terms" },
-    ],
-  },
+const links = [
+  { name: "Work", href: "/portfolio" },
+  { name: "Services", href: "/services" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "About", href: "/about" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contact", href: "/contact" },
+  { name: "Custom software", href: "/custom-software" },
 ];
 ---
 
-<footer class="relative overflow-hidden border-t border-bone/[0.08] bg-abyss">
-  <div class="relative mx-auto max-w-7xl px-6 pb-10 pt-16 lg:pt-20">
-    <div class="flex flex-col gap-12 pb-12 lg:flex-row lg:items-start lg:justify-between">
-      <div class="max-w-xs">
-        <a href="/" aria-label="Staticfish home" class="inline-flex">
-          <BrandLockup textClassName="!text-bone" />
-        </a>
-        <p class="mt-5 text-sm leading-relaxed text-slate-400">
-          Clear business websites for small businesses, with optional editing and selected custom software when needed.
-        </p>
-        <p class="mt-6 flex items-center gap-2.5 text-sm">
-          <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
-          <span class="font-medium text-slate-300">Available for new projects</span>
-        </p>
-        <a href="mailto:contact@staticfish.co.uk" class="group mt-6 inline-flex items-center gap-2 rounded-full border border-bone/[0.14] px-5 py-2.5 text-sm font-semibold text-bone transition-colors duration-200 hover:border-bone/30 hover:bg-bone/[0.03]">
-          contact@staticfish.co.uk
-          <ArrowUpRight className="h-4 w-4 text-slate-400 transition-all duration-300 group-hover:text-bone" />
+<footer class="relative bg-navy text-foam">
+  <div class="wrap pt-16 pb-8">
+    <div class="grid items-start gap-12 pb-14 md:grid-cols-2">
+      <div>
+        <a href="/" class="inline-flex" aria-label="Staticfish home"><BrandLockup /></a>
+        <p class="mt-3 text-blue-100">Based in the UK, working worldwide.</p>
+        <a href="mailto:contact@staticfish.co.uk" class="text-link mt-6 text-lg">
+          contact@staticfish.co.uk <ArrowUpRight size={18} />
         </a>
       </div>
-
-      <nav class="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16 lg:gap-20" aria-label="Footer">
-        {columns.map((col) => (
-          <div>
-            <p class="mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">{col.title}</p>
-            <ul class="flex flex-col items-start gap-3">
-              {col.links.map((item) => (
-                <li>
-                  <a href={item.href} class="link-underline text-sm text-slate-400 transition-colors hover:text-bone">
-                    {item.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-4 font-semibold">
+        {links.map(({name, href}) => <a href={href}>{name}</a>)}
       </nav>
     </div>
-
-    <p
-      class="select-none overflow-hidden text-center font-display text-[16vw] font-bold leading-[0.9] tracking-tight text-bone/[0.08] sm:text-[7rem] lg:text-[8.5rem]"
-      style="mask-image: linear-gradient(to bottom, black 55%, transparent 98%); -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);"
-      aria-hidden="true"
-    >
-      <Scramble client:visible text="staticfish" className="cursor-default" />
-    </p>
-
-    <div class="flex flex-col items-center justify-between gap-4 border-t border-bone/10 pt-7 sm:flex-row">
-      <p class="text-xs text-slate-400">
-        © {new Date().getFullYear()} Staticfish. All rights reserved.
-      </p>
-      <div class="flex items-center gap-5">
-        <p class="text-xs text-slate-400">
-          UK based · working worldwide
-        </p>
-        <a href="#top" class="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-bone/15 bg-bone/[0.04] text-slate-400 transition-all duration-300 hover:border-accent/50 hover:bg-bone/[0.08] hover:text-bone" aria-label="Back to top">
-          <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
-        </a>
-      </div>
+    <div class="flex flex-wrap items-center gap-6 border-t border-white/20 pt-7 text-sm">
+      <span class="w-full text-blue-100 sm:mr-auto sm:w-auto">© {new Date().getFullYear()} Staticfish</span>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="#top" class="ml-auto inline-flex items-center gap-2 sm:ml-6">Back to top <ArrowUp size={16} /></a>
     </div>
   </div>
 </footer>
+
+<style>
+  footer::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 7px;
+    background: linear-gradient(to right, var(--color-navy) 50%, transparent 50%) 0 0 / 14px 7px;
+  }
+  a { width: fit-content; }
+  a:hover { color: #ff966d; }
+</style>
