@@ -59,7 +59,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       `img-src 'self' data: https://cdn.sanity.io${chattybox ? ` ${chattybox.icon}` : ''};`,
       `font-src 'self' https://fonts.gstatic.com;`,
       `frame-src https://challenges.cloudflare.com;`,
-      `connect-src 'self' https://challenges.cloudflare.com https://*.sanity.io${chattybox ? ` ${chattybox.apiOrigin}` : ''};`,
+      `connect-src 'self' https://formsubmit.co https://challenges.cloudflare.com https://*.sanity.io${chattybox ? ` ${chattybox.apiOrigin}` : ''};`,
       `object-src 'none';`,
       `base-uri 'self';`
     ].join(' '),
