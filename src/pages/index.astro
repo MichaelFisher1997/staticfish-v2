@@ -38,7 +38,7 @@ const offers = [
         <p class="mono-label"><span class="status-light"></span>Available for new projects</p>
         <h1>Websites with <br /><span class="pixel">personality<span class="text-coral">.</span></span></h1>
         <p class="intro-copy">
-          I’m Michael, a UK-based designer and developer building fast, custom websites for small businesses.
+          I’m Michael, a web designer and developer based in Ashton-under-Lyne, Tameside. I build websites for small businesses so customers can explore your services and request a quote.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-5">
           <Button href="/contact" size="lg">Start a project</Button>
@@ -53,6 +53,9 @@ const offers = [
           <h2 class="section-title">Selected <span class="pixel">work<span class="text-coral">.</span></span></h2>
           <a href="/portfolio" class="text-link mb-1">Project details <ArrowUpRight size={18} /></a>
         </div>
+        <p class="mb-8 max-w-2xl text-lg leading-relaxed">
+          I also contribute to open-source projects. For <a class="underline underline-offset-4" href="/portfolio#redot">Redot Engine</a>, I rebuilt the website to help new developers get started.
+        </p>
         <ProjectGallery />
       </div>
     </section>
@@ -62,6 +65,8 @@ const offers = [
         <h2 class="section-title">What I build<span class="text-coral">.</span></h2>
         <a href="/pricing" class="text-link mb-1">See pricing <ArrowUpRight size={18} /></a>
       </div>
+      <p class="text-xl font-bold">From <Price item="website" /> to build + <Price item="hosting" /> for hosting and care.</p>
+      <p class="mt-2 mb-8 max-w-2xl leading-relaxed text-ash">Care includes SSL, backups, security monitoring and routine maintenance. Content edits are quoted separately.</p>
       <div class="divide-y border-y">
         {offers.map((offer, i) => (
           <a href={offer.href} class="offer group">
@@ -75,6 +80,7 @@ const offers = [
           </a>
         ))}
       </div>
+      <p class="mt-6 text-ash">Business websites and enquiry forms from <Price item="website" />. Online shops and booking systems quoted separately.</p>
     </section>
 
     <section class="wrap mb-20 grid gap-8 lg:mb-32 lg:grid-cols-2 lg:gap-24">
