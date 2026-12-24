@@ -5,25 +5,28 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Button from '../components/ui/Button.astro';
 import Price from '../components/ui/Price.astro';
-import Coast from '../components/Coast.astro';
+import Reef from '../components/Reef.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 
 const offers = [
   {
     title: "Business websites",
+    icon: "shell",
     description: "A custom site that shows what you do, answers your customers’ questions and makes it easy to get in touch.",
     href: "/services",
     price: "website",
   },
   {
     title: "Content editing",
+    icon: "crab",
     description: "Add an editor to update prices, swap photos and publish news yourself. I’ll show you how to use it.",
     href: "/pricing#add-ons",
     price: "editing",
   },
   {
     title: "Custom software",
+    icon: "sub",
     description: "For projects that need more than a website, from a customer portal to the first version of a new product.",
     href: "/custom-software",
   },
@@ -32,59 +35,62 @@ const offers = [
 
 <Layout title="Staticfish | Web design & development for small businesses" description="Independent UK web designer and developer Michael Fisher builds fast, custom websites and software for small businesses. See projects, pricing and how it works.">
   <Header />
-  <main>
-    <Coast>
+  <main id="content">
+    <Reef>
       <section class="intro">
         <p class="mono-label"><span class="status-light"></span>Available for new projects</p>
         <h1>Websites with <br /><span class="pixel">personality<span class="text-coral">.</span></span></h1>
         <p class="intro-copy">
-          I’m Michael, a web designer and developer based in Ashton-under-Lyne, Tameside. I build websites for small businesses so customers can explore your services and request a quote.
+          I’m Michael Fisher. I design and build websites for small businesses, so your customers can see what you offer and ask for a quote.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-5">
           <Button href="/contact" size="lg">Start a project</Button>
           <Button href="#work" size="lg" variant="secondary" arrow="down">View my work</Button>
         </div>
       </section>
-    </Coast>
+    </Reef>
 
     <section id="work" class="work text-foam">
       <div class="wrap">
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-4 sm:mb-14">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-11">
           <h2 class="section-title">Selected <span class="pixel">work<span class="text-coral">.</span></span></h2>
-          <a href="/portfolio" class="text-link mb-1">Project details <ArrowUpRight size={18} /></a>
+          <a href="/portfolio" class="text-link mb-1">View portfolio <ArrowUpRight size={18} /></a>
         </div>
-        <p class="mb-8 max-w-2xl text-lg leading-relaxed">
+        <ProjectGallery />
+        <p class="mt-12 max-w-2xl leading-relaxed text-blue-100">
           I also contribute to open-source projects. For <a class="underline underline-offset-4" href="/portfolio#redot">Redot Engine</a>, I rebuilt the website to help new developers get started.
         </p>
-        <ProjectGallery />
       </div>
     </section>
 
     <section class="wrap section-pad">
-      <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
-        <h2 class="section-title">What I build<span class="text-coral">.</span></h2>
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-5">
+        <h2 class="section-title">What I <span class="pixel">build<span class="text-coral">.</span></span></h2>
         <a href="/pricing" class="text-link mb-1">See pricing <ArrowUpRight size={18} /></a>
       </div>
       <p class="text-xl font-bold">From <Price item="website" /> to build + <Price item="hosting" /> for hosting and care.</p>
       <p class="mt-2 mb-8 max-w-2xl leading-relaxed text-ash">Care includes SSL, backups, security monitoring and routine maintenance. Content edits are quoted separately.</p>
-      <div class="divide-y border-y">
-        {offers.map((offer, i) => (
-          <a href={offer.href} class="offer group">
-            <span class="pixel text-3xl text-ember">0{i + 1}</span>
-            <h3 class="text-2xl sm:text-3xl">{offer.title}</h3>
+      <div class="grid gap-6 md:grid-cols-3">
+        {offers.map((offer) => (
+          <a href={offer.href} class="offer reef-panel group flex flex-col gap-4 p-6 lg:p-8">
+            <img class="mb-4 h-16 w-24 object-contain object-left" width="96" height="64" src={`/illustrations/reef/${offer.icon}.png`} alt="" loading="lazy" />
+            <h3 class="text-2xl lg:text-3xl">{offer.title}</h3>
             <p class="leading-relaxed text-ash">{offer.description}</p>
-            <span class="font-bold">
+            <span class="mt-auto flex items-center justify-between border-t pt-5 font-bold">
               {"price" in offer ? <span>{offer.price === "editing" ? "Add from " : "From "}<Price item={offer.price} /></span> : "By quote"}
+              <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </span>
-            <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </a>
         ))}
       </div>
       <p class="mt-6 text-ash">Business websites and enquiry forms from <Price item="website" />. Online shops and booking systems quoted separately.</p>
     </section>
 
-    <section class="wrap mb-20 grid gap-8 lg:mb-32 lg:grid-cols-2 lg:gap-24">
-      <h2 class="section-title">One person, from<br />idea to <span class="pixel">launch.</span></h2>
+    <section class="wrap mb-20 grid gap-8 border-t-2 border-ink pt-12 lg:mb-32 lg:grid-cols-2 lg:gap-24">
+      <div>
+        <p class="mono-label mb-5">Ashton-under-Lyne, Tameside</p>
+        <h2 class="section-title">One person, from<br />idea to <span class="pixel">launch.</span></h2>
+      </div>
       <div>
         <p class="max-w-xl text-lg leading-relaxed text-ash">
           I’m Michael Fisher, the person behind Staticfish. We’ll plan your site together, agree a price and look at a first design before I build the rest. Most business websites take one to three weeks.
@@ -104,51 +110,42 @@ const offers = [
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    min-height: clamp(38rem, 46vw, 47rem);
-    padding-block: clamp(8rem, 10vw, 11rem) 5.75rem;
+    min-height: calc(var(--unit) * 300);
+    padding-block: clamp(8rem, 9.6vw, 11rem) calc(var(--unit) * 90);
   }
   h1 {
-    margin: 1.55rem 0 1.75rem -.045em;
-    font-size: clamp(3.6rem, 6.55vw, 6rem);
-    font-weight: 800;
+    margin: 1.2rem 0 1.4rem -.045em;
+    font-size: clamp(3.6rem, 6.2vw, 5.8rem);
+    font-weight: 850;
     line-height: .99;
     letter-spacing: -.065em;
     text-wrap: nowrap;
   }
-  h1 .pixel { font-size: 1.08em; line-height: .83; }
+  h1 .pixel { font-size: 1.08em; line-height: .83; color: var(--link); }
   .intro-copy {
     font-size: clamp(1.075rem, 1.5vw, 1.3rem);
     line-height: 1.55;
-    max-width: min(45vw, 26em);
+    max-width: min(39vw, 26em);
     font-weight: 500;
     letter-spacing: -.02em;
   }
   .work {
-    background: var(--sea);
-    padding-block: 1.75rem clamp(4rem, 7vw, 7rem);
+    background: var(--color-navy);
+    padding-block: 1.25rem clamp(4rem, 7vw, 7rem);
   }
-  .offer {
-    display: grid;
-    grid-template-columns: 3rem 1fr 1.35fr .5fr auto;
-    align-items: center;
-    gap: 2rem;
-    padding-block: 2.5rem;
-  }
+  .work .pixel { color: #83f3dd; }
+  .offer { transition: transform .2s, background-color .2s; }
+  .offer:hover { transform: translateY(-4px); background: var(--tint); }
   .offer:hover h3 { color: var(--link); }
-  @media (max-width: 64rem) {
-    .offer { grid-template-columns: auto 1fr auto; gap: 1rem; padding-block: 2rem; }
-    .offer p, .offer span:last-of-type { grid-column: 2; }
-    .offer :global(svg) { grid-column: 3; grid-row: 1; }
-  }
-  @media (max-width: 54rem) {
-    .intro { min-height: 0; padding: 7.5rem 0 1.25rem; }
+  @media (max-width: 60rem) {
+    .intro { min-height: 0; padding: 7.5rem 0 0; }
     .intro-copy { max-width: 29rem; }
     h1 { font-size: clamp(2.7rem, 12.1vw, 5rem); }
   }
   @media (max-width: 35rem) {
     .intro { padding-top: 6.9rem; }
     .intro .mono-label { font-size: .67rem; }
-    h1 { margin-block: 1.15rem; font-size: 12.65vw; }
+    h1 { margin-block: 1.15rem; font-size: 12.9vw; }
     .intro-copy { font-size: 1.025rem; }
     .intro :global(a) { padding: .8rem .85rem; gap: .4rem; font-size: .9rem; }
     .work .text-link { font-size: .9rem; }

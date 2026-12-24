@@ -25,7 +25,7 @@ const { title, description = "Professional web development for small businesses.
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="theme-color" content="#a9dbfc" />
+    <meta name="theme-color" content="#a7f1e8" />
     <link rel="canonical" href={Astro.url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
@@ -38,7 +38,7 @@ const { title, description = "Professional web development for small businesses.
             ? stored === "dark"
             : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.classList.toggle("dark", dark);
-          if (dark) document.querySelector('meta[name="theme-color"]').content = "#071831";
+          if (dark) document.querySelector('meta[name="theme-color"]').content = "#123968";
         } catch {
           // ignore
         }
@@ -111,7 +111,7 @@ const { title, description = "Professional web development for small businesses.
         const widget = document.querySelector<HTMLScriptElement>("script[data-chattybox-widget]");
         const sync = (dark: boolean) => {
           buttons.forEach(button => button.setAttribute("aria-pressed", String(dark)));
-          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#071831" : "#a9dbfc");
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#123968" : "#a7f1e8");
           if (widget) {
             // The async loader may still be downloading, or already have an open chat.
             const theme = dark ? "dark" : "light";

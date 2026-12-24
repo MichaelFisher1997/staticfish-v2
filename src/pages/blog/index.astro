@@ -26,26 +26,30 @@ const posts: Post[] = await sanityClient.fetch(`*[_type == "post" && defined(slu
 
 <Layout title="Blog | Staticfish" description="Notes on web design, software projects and choosing the right tools for your small business.">
   <Header />
-  <main>
-    <PageHero eyebrow="Blog">
+  <main id="content">
+    <PageHero eyebrow="Blog" sprite="shell">
       <span slot="title">Studio <span class="pixel">notes.</span></span>
       Ideas from recent builds, practical website advice and the occasional deep dive into how things work.
     </PageHero>
     <div class="wrap section-pad">
-      {posts.length === 0 && <p class="text-lg text-ash">No posts yet. Check back soon!</p>}
-      <div class="divide-y">
+      {posts.length === 0 && <p class="reef-panel p-8 text-lg">No posts yet. Check back soon!</p>}
+      <div class="grid gap-10 md:grid-cols-2">
         {posts.map((post, index) => (
-          <article class="py-10 first:pt-0 last:pb-0 sm:py-14">
-            <a href={`/blog/${post.slug.current}`} class="group grid items-start gap-5 sm:grid-cols-[1fr_4fr_auto] sm:gap-10">
-              <div class="flex flex-wrap items-center gap-3 sm:block">
-                {index === 0 && <p class="mono-label sm:mb-3"><span class="eyebrow-dot"></span>Featured</p>}
-                {post.mainImage?.asset && (
-                  <img class="hidden aspect-[4/3] w-full rounded-xl object-cover sm:mb-4 sm:block" alt={post.mainImage.alt || ""} src={urlFor(post.mainImage).width(520).height(390).url()} loading="lazy" />
-                )}
-                {post.publishedAt && <p class="text-sm text-ash">{new Date(post.publishedAt).toLocaleDateString('en-GB', {dateStyle: 'medium'})}</p>}
-                {post.estimatedReadingTime && <p class="text-sm text-ash">{post.estimatedReadingTime} min read</p>}
-              </div>
-              <div>
+          <article class={index === 0 ? "reef-panel p-6 md:col-span-2 lg:p-10" : "border-t-2 pt-8"}>
+            <a href={`/blog/${post.slug.current}`} class:list={["group grid items-center gap-6", index === 0 && "lg:grid-cols-2 lg:gap-10"]}>
+              {post.mainImage?.asset ? (
+                <img class="aspect-video w-full rounded-md object-cover" alt={post.mainImage.alt || ""} src={urlFor(post.mainImage).width(1080).height(608).auto("format").url()} loading={index === 0 ? "eager" : "lazy"} />
+              ) : index === 0 && (
+                <div class="cover grid aspect-video place-items-center rounded-md">
+                  <img src="/illustrations/reef/sub.png" class="w-2/5" alt="" width="88" height="60" />
+                </div>
+              )}
+              <div class="min-w-0 wrap-anywhere">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-sm text-ash">
+                  {index === 0 && <p class="mono-label"><span class="eyebrow-dot"></span>Featured</p>}
+                  {post.publishedAt && <time datetime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString('en-GB', {dateStyle: 'medium'})}</time>}
+                  {!!post.estimatedReadingTime && <span>{post.estimatedReadingTime} min read</span>}
+                </div>
                 <h2 class="text-3xl transition-colors group-hover:text-ember md:text-4xl">{post.title}</h2>
                 {post.excerpt && <p class="mt-5 max-w-3xl leading-relaxed text-ash sm:text-lg">{post.excerpt}</p>}
                 {post.categories && (
@@ -53,8 +57,8 @@ const posts: Post[] = await sanityClient.fetch(`*[_type == "post" && defined(slu
                     {post.categories.map(category => <span class="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold">{category}</span>)}
                   </div>
                 )}
+                <span class="text-link mt-6">Read article <ArrowUpRight size={18} /></span>
               </div>
-              <span class="inline-flex items-center gap-2 font-bold"><span class="sm:sr-only">Read article</span><ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
             </a>
           </article>
         ))}
@@ -64,3 +68,10 @@ const posts: Post[] = await sanityClient.fetch(`*[_type == "post" && defined(slu
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .cover {
+    background: url("/illustrations/reef/surf.png") center / cover;
+    image-rendering: pixelated;
+  }
+</style>

@@ -9,7 +9,7 @@ const projects = [
     id: "redot",
     name: "Redot Engine",
     url: "https://www.redotengine.org/",
-    scene: "sunset",
+    scene: "atoll",
     category: "Website redesign",
     summary: "A new home for an open-source game engine and the people making games with it.",
     description: "I rebuilt Redot’s website around two questions new developers ask: what can I make with it, and where do I start?",
@@ -20,7 +20,7 @@ const projects = [
     id: "chattybox",
     name: "ChattyBox",
     url: "https://chattybox.ai/",
-    scene: "moonrise",
+    scene: "surf",
     category: "Custom software",
     summary: "An AI chatbot that answers visitors’ questions using your website and links straight to the source.",
     description: "I designed and built ChattyBox so businesses can answer customer questions using the pages they’ve already written.",
@@ -31,7 +31,7 @@ const projects = [
     id: "portyard",
     name: "Portyard",
     url: "https://portyard.app/",
-    scene: "sunset",
+    scene: "dusk",
     category: "Developer tools",
     summary: "A deployment platform for developers who want to take their Docker Compose setup from laptop to production.",
     description: "I built Portyard’s website to show developers how the Docker Compose file they use locally translates into a live app.",
@@ -73,13 +73,14 @@ const Heading = detailed ? "h2" : "h3";
 </div>
 
 <style>
-  .gallery { display: grid; gap: 3.5rem clamp(1.75rem, 3.5vw, 3.25rem); }
+  .gallery { display: grid; gap: 3.5rem clamp(1.5rem, 2.25vw, 2.25rem); }
   article { min-width: 0; display: grid; align-content: start; gap: 1.5rem; }
   .mono-label { display: flex; }
-  .gallery:not(.detailed) .mono-label { color: #c9dff4; }
-  article:nth-child(even) .eyebrow-dot { background: #7da8ff; }
+  .gallery:not(.detailed) .mono-label { color: #a9c9db; }
+  article:nth-child(2) .eyebrow-dot { background: #5ef1dd; }
+  article:nth-child(3) .eyebrow-dot { background: #b69aff; }
   .detailed :global(h2) { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
-  .detailed article + article { border-top: 1px solid var(--line); padding-top: 3.5rem; }
+  .detailed article + article { border-top: 2px dashed var(--line); padding-top: 3.5rem; }
   @media (48rem <= width < 68rem) {
     .gallery:not(.detailed) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gallery:not(.detailed) article:last-child:nth-child(odd) { grid-column: 1 / -1; width: 48%; justify-self: center; }

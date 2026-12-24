@@ -14,7 +14,7 @@ export default function MobileMenu({ navigation, currentPath }: MobileMenuProps)
       <button onClick={() => menu.current?.showModal()} className="grid size-10 place-items-center" aria-label="Open menu" aria-haspopup="dialog">
         <Menu size={26} />
       </button>
-      <dialog ref={menu} aria-label="Site menu" className="m-0 h-dvh max-h-none w-full max-w-none bg-background text-ink">
+      <dialog ref={menu} aria-label="Site menu" className="sky m-0 h-dvh max-h-none w-full max-w-none text-ink">
         <div className="wrap flex min-h-full flex-col">
           <div className="flex h-18 items-center justify-between">
             <a href="/" className="flex"><BrandLockup /></a>
@@ -26,8 +26,8 @@ export default function MobileMenu({ navigation, currentPath }: MobileMenuProps)
             {[...navigation, {name: "Custom software", href: "/custom-software"}, {name: "Let’s talk", href: "/contact"}].map(({ name, href }) => (
               <a key={href} href={href} aria-current={currentPath === href ? "page" : undefined}
                 onClick={() => menu.current?.close()}
-                className="flex items-center justify-between border-b py-4 text-3xl font-bold tracking-tight aria-[current]:text-ember">
-                {name}<ArrowUpRight size={22} />
+                className="flex items-center justify-between border-b border-ink/25 py-3 text-3xl font-extrabold tracking-tight aria-[current]:underline">
+                {name}{currentPath === href ? <img src="/favicon.svg" width="32" height="22" alt="" /> : <ArrowUpRight size={22} />}
               </a>
             ))}
           </div>

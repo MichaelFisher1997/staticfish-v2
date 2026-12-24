@@ -14,36 +14,37 @@ const links = [
 ---
 
 <footer class="relative bg-navy text-foam">
-  <div class="wrap pt-16 pb-8">
-    <div class="grid items-start gap-12 pb-14 md:grid-cols-2">
+  <div class="wrap pt-16 pb-10">
+    <div class="grid items-start gap-12 pb-14 md:grid-cols-[1fr_1fr_auto]">
       <div>
         <a href="/" class="inline-flex" aria-label="Staticfish home"><BrandLockup /></a>
-        <p class="mt-3 text-blue-100">Based in the UK, working worldwide.</p>
+        <p class="mt-3 text-blue-100">Ashton-under-Lyne, UK · Working worldwide</p>
         <a href="mailto:contact@staticfish.co.uk" class="text-link mt-6 text-lg">
           contact@staticfish.co.uk <ArrowUpRight size={18} />
         </a>
       </div>
-      <nav aria-label="Footer" class="grid grid-cols-2 gap-4 font-semibold">
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-x-5 gap-y-2 font-semibold">
         {links.map(({name, href}) => <a href={href}>{name}</a>)}
       </nav>
+      <a href="#top" class="group flex flex-col items-center gap-3 text-sm font-bold">
+        <img class="w-20 transition-transform group-hover:-translate-y-2" alt="" src="/illustrations/reef/jelly.png" width="80" height="82" />
+        <span class="inline-flex items-center gap-2">Back to top <ArrowUp size={16} /></span>
+      </a>
     </div>
     <div class="flex flex-wrap items-center gap-6 border-t border-white/20 pt-7 text-sm">
       <span class="w-full text-blue-100 sm:mr-auto sm:w-auto">© {new Date().getFullYear()} Staticfish</span>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="#top" class="ml-auto inline-flex items-center gap-2 sm:ml-6">Back to top <ArrowUp size={16} /></a>
     </div>
   </div>
 </footer>
 
 <style>
-  footer::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 100%;
-    height: 7px;
-    background: linear-gradient(to right, var(--color-navy) 50%, transparent 50%) 0 0 / 14px 7px;
-  }
+  nav a { padding-block: .45rem; }
   a { width: fit-content; }
-  a:hover { color: #ff966d; }
+  a:hover { color: #83f3dd; }
+  @media (max-width: 48rem) {
+    .group { flex-direction: row; }
+    .group img { width: 3rem; }
+  }
 </style>

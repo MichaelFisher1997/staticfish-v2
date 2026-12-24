@@ -9,10 +9,15 @@ import ProjectGallery from '../components/ProjectGallery.astro';
 
 <Layout title="Work | Staticfish" description="Explore recent websites and custom software designed and built by Michael Fisher at Staticfish.">
   <Header />
-  <main>
-    <PageHero eyebrow="Portfolio">
+  <main id="content">
+    <PageHero eyebrow="Portfolio" sprite="sub">
       <span slot="title">Selected <span class="pixel">work.</span></span>
       From a game engine website to an AI chatbot and a Docker deployment platform, take a closer look at what I built.
+      <nav slot="extra" aria-label="Jump to a project" class="mt-6 flex flex-wrap gap-5">
+        <a class="text-link" href="#redot">Redot Engine</a>
+        <a class="text-link" href="#chattybox">ChattyBox</a>
+        <a class="text-link" href="#portyard">Portyard</a>
+      </nav>
     </PageHero>
     <div class="wrap section-pad"><ProjectGallery detailed /></div>
     <CtaPanel title="What’s your" highlight="idea?" primary={{ href: "/contact", label: "Start a project" }} />

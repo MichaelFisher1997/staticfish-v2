@@ -1,20 +1,21 @@
 ---
-import Coast from "./Coast.astro";
+import type { ComponentProps } from "astro/types";
+import Reef from "./Reef.astro";
 import Eyebrow from "./ui/Eyebrow.astro";
 
-interface Props { eyebrow: string }
-const { eyebrow } = Astro.props;
+interface Props { eyebrow: string; sprite: NonNullable<ComponentProps<typeof Reef>["sprite"]> }
+const { eyebrow, sprite } = Astro.props;
 ---
-<Coast compact>
-  <section class="pt-28 pb-5 min-[865px]:max-w-[61%] min-[865px]:pt-36 min-[865px]:pb-20 xl:pt-40">
+<Reef sprite={sprite}>
+  <section class="pt-28 min-[961px]:max-w-[61%] min-[961px]:pt-36 xl:pt-40">
     <Eyebrow>{eyebrow}</Eyebrow>
     <h1 class="mt-5"><slot name="title" /></h1>
     <div class="mt-5 max-w-xl text-lg leading-relaxed font-medium sm:text-xl"><slot /></div>
     <slot name="extra" />
   </section>
-</Coast>
+</Reef>
 
 <style>
-  h1 { font-size: clamp(2.85rem, 5.3vw, 5rem); line-height: 1; letter-spacing: -.06em; }
+  h1 { font-size: clamp(2.7rem, 5.4vw, 5.1rem); line-height: 1; letter-spacing: -.06em; }
   h1 :global(.pixel) { font-size: 1.06em; line-height: .9; }
 </style>

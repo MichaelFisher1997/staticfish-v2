@@ -11,13 +11,13 @@ const email = "contact@staticfish.co.uk";
 
 <Layout title="Contact | Staticfish" description="Get in touch with Michael Fisher about a business website, an editable site or custom software.">
   <Header />
-  <main>
-    <PageHero eyebrow="Contact">
+  <main id="content">
+    <PageHero eyebrow="Contact" sprite="letter">
       <span slot="title">Let’s <span class="pixel">talk.</span></span>
       Tell me what you do and what you’d like to build. A rough idea is plenty to get started.
     </PageHero>
     <section class="wrap section-pad grid items-start gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
-      <div>
+      <div class="lg:sticky lg:top-32">
         <p class="mono-label"><span class="status-light"></span>Available for new projects</p>
         <h2 class="section-title mt-6">Email me<span class="text-coral">.</span></h2>
         <a class="text-link mt-6 text-xl sm:text-2xl" href={`mailto:${email}`}>{email} <ArrowUpRight size={22} /></a>
@@ -29,7 +29,7 @@ const email = "contact@staticfish.co.uk";
         <p class="mt-7 max-w-md text-lg leading-relaxed text-ash">Send an email directly or use the form. I’ll usually reply within 24 hours with next steps.</p>
       </div>
       <Card pad="lg" class="min-w-0">
-        <h2 class="text-3xl">Send an enquiry</h2>
+        <h2 class="text-3xl">Send an <span class="pixel text-ember">enquiry.</span></h2>
         <form id="enquiry" data-email={email} action={`https://formsubmit.co/${email}`} method="post" class="mt-7 grid grid-cols-1 gap-5">
           <input type="hidden" name="_subject" value="Staticfish project enquiry" />
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
@@ -71,11 +71,17 @@ const email = "contact@staticfish.co.uk";
     margin-top: .5rem;
     padding: .8rem 1rem;
     background: var(--page);
-    border: 1px solid var(--line);
-    border-radius: .5rem;
+    border: 1px solid var(--body);
+    border-radius: .3rem;
     font-weight: 450;
   }
-  input::placeholder, textarea::placeholder { color: var(--body); opacity: .85; }
+  input::placeholder, textarea::placeholder { color: var(--body); opacity: 1; }
+  :is(input, select, textarea):focus-visible { outline-color: var(--link); }
+  button:disabled { opacity: .7; cursor: progress; }
+  button[type="submit"]:focus-visible { outline-color: var(--ink); }
+  #copy-address { min-height: 44px; }
+  #copy-address:hover { text-decoration: underline; }
+  [role="status"]:not(:empty) { padding: .8rem; background: var(--tint); color: var(--ink); }
 </style>
 
 <script>

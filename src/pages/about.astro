@@ -16,13 +16,16 @@ const milestones = [
 
 <Layout title="About Michael Fisher | Staticfish" description="Meet Michael Fisher, the independent UK designer and developer behind Staticfish.">
   <Header />
-  <main>
-    <PageHero eyebrow="About Staticfish">
+  <main id="content">
+    <PageHero eyebrow="About Staticfish" sprite="jelly">
       <span slot="title">Hi, I’m <span class="pixel">Michael.</span></span>
       I’m Michael Fisher, the UK-based designer and developer behind Staticfish. From our first email to launch day, you’ll work directly with me.
     </PageHero>
     <section class="wrap section-pad grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
-      <h2 class="section-title">Why I started<br />Staticfish<span class="text-coral">.</span></h2>
+      <div>
+        <h2 class="section-title">Why I started<br /><span class="pixel">Staticfish<span class="text-coral">.</span></span></h2>
+        <p class="mono-label mt-6">Ashton-under-Lyne, Tameside</p>
+      </div>
       <div class="space-y-5 text-lg leading-relaxed text-ash">
         <p>I kept seeing small businesses pay for complicated websites they couldn’t update. Even changing a price or replacing a photo meant another bill.</p>
         <p>So I start by asking what you’ll actually do with your website. If your services rarely change, I can build a simple, fast site and look after it for you. If you publish news every week, I’ll give you an editor and teach you to use it.</p>

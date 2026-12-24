@@ -19,16 +19,16 @@ const sizes = {
   lg: "px-5 py-3.5 text-[15px] sm:px-7 sm:py-4 sm:text-base",
 };
 const variants = {
-  primary: "bg-coral text-navy border-navy shadow-[0_3px_0_var(--color-navy)] hover:bg-[#ff895e]",
-  solid: "bg-ink text-background border-ink hover:bg-coral hover:text-navy",
-  secondary: "border-current bg-transparent text-inherit hover:bg-bone/5",
+  primary: "bg-coral text-navy border-navy hover:bg-orange-300 focus-visible:outline-ink",
+  solid: "bg-ink text-background border-ink hover:bg-coral hover:text-navy focus-visible:outline-ink",
+  secondary: "border-current bg-background/30 text-inherit hover:bg-background",
 };
 ---
 <a
   href={href}
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
-  class={cn("group inline-flex items-center justify-center gap-3 rounded-lg border-2 font-bold leading-tight transition duration-200 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none", sizes[size], variants[variant], className)}
+  class={cn("group inline-flex items-center justify-center gap-3 rounded-md border-2 font-extrabold leading-tight shadow-[0_4px_0_var(--color-navy)] transition duration-150 hover:-translate-y-0.5 active:translate-y-1 active:shadow-none", sizes[size], variants[variant], className)}
 >
   <slot />
   {arrow && <Icon aria-hidden="true" size={19} strokeWidth={2.4} />}

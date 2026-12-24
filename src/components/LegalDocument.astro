@@ -1,0 +1,24 @@
+---
+interface Props {
+  sections: Record<string, string>;
+}
+const { sections } = Astro.props;
+---
+
+<div class="wrap section-pad grid items-start gap-10 lg:grid-cols-[1fr_2.5fr] lg:gap-20">
+  <nav aria-label="Document contents" class="reef-panel p-6 lg:sticky lg:top-28">
+    <h2 class="pixel mb-4 text-2xl">On this page</h2>
+    {Object.entries(sections).map(([id, label]) => (
+      <a class="block border-t py-3 font-semibold hover:text-ember hover:underline" href={`#${id}`}>{label}</a>
+    ))}
+  </nav>
+  <div class="document max-w-3xl space-y-10 leading-relaxed wrap-anywhere text-ash sm:text-lg">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .document :global(h2) { letter-spacing: -.04em; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .document > :global(div + div) { border-top: 2px dashed var(--line); padding-top: 2rem; }
+  .document :global(a) { color: var(--link); text-underline-offset: .25em; }
+</style>
