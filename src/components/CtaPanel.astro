@@ -16,11 +16,11 @@ interface Props {
 const { title, highlight, description, primary, secondary } = Astro.props;
 ---
 
-<section class="bg-secondary">
-  <div class="wrap grid items-center gap-8 py-16 md:grid-cols-[1fr_auto] md:py-24">
+<section class="sky">
+  <div class="wrap grid items-center gap-8 pt-20 pb-32 md:grid-cols-[1fr_auto] md:pt-24 md:pb-40">
     <div>
       <h2 class="section-title">{title} <span class="pixel">{highlight}</span></h2>
-      {description && <p class="mt-5 max-w-xl text-lg leading-relaxed text-ash">{description}</p>}
+      {description && <p class="mt-5 max-w-xl text-lg leading-relaxed font-medium">{description}</p>}
     </div>
     <div class="flex flex-wrap gap-4 md:flex-col">
       <Button href={primary.href} size="lg">{primary.label}</Button>
@@ -28,3 +28,15 @@ const { title, highlight, description, primary, secondary } = Astro.props;
     </div>
   </div>
 </section>
+
+<style>
+  section::before { background-size: max(100%, 65rem) 145%; }
+  section::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    background: url('/illustrations/reef/fringe.png') center bottom / auto 100% repeat-x;
+    height: 6.5rem;
+    image-rendering: pixelated;
+  }
+</style>

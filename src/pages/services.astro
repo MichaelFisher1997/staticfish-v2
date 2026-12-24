@@ -31,27 +31,27 @@ const steps = [
 
 <Layout title="Web design services | Staticfish" description="Custom business websites for small businesses, with hosting, launch support and optional content editing.">
   <Header />
-  <main>
-    <PageHero eyebrow="Services">
+  <main id="content">
+    <PageHero eyebrow="Services" sprite="crab">
       <span slot="title">Small business <span class="pixel">websites.</span></span>
       From a plumber’s first website to a studio’s new portfolio, I design around what your customers need to see, know and do.
       <div slot="extra" class="mt-7"><Button href="/contact">Start a project</Button></div>
     </PageHero>
-    <section class="wrap section-pad grid gap-10 md:grid-cols-3 lg:gap-16" aria-label="Website services">
+    <section class="services wrap section-pad grid gap-10 md:grid-cols-3 lg:gap-16" aria-label="Website services">
       <div>
-        <img src="/illustrations/monitor.svg" width="80" height="70" alt="" />
+        <img src="/illustrations/reef/shell.png" width="80" height="70" alt="" />
         <h2 class="mt-6 text-3xl">Design and build</h2>
         <p class="mt-4 leading-relaxed text-ash">A fast, mobile-friendly site with the pages your customers need, a contact form, search engine setup and help getting online.</p>
         <a class="text-link mt-5" href="/pricing"><span>From <Price item="website" /></span> <ArrowUpRight size={17} /></a>
       </div>
       <div>
-        <img src="/illustrations/hosting.svg" width="80" height="70" alt="" />
+        <img src="/illustrations/reef/chest.png" width="80" height="70" alt="" />
         <h2 class="mt-6 text-3xl">Hosting and care</h2>
         <p class="mt-4 leading-relaxed text-ash">I’ll connect your domain and handle hosting, security monitoring, backups and routine upkeep after launch.</p>
         <a class="text-link mt-5" href="/pricing"><span>From <Price item="hosting" /></span> <ArrowUpRight size={17} /></a>
       </div>
       <div>
-        <img src="/illustrations/notes.svg" width="80" height="70" alt="" />
+        <img src="/illustrations/reef/scroll.png" width="80" height="70" alt="" />
         <h2 class="mt-6 text-3xl">Optional editing</h2>
         <p class="mt-4 leading-relaxed text-ash">Change prices, add photos and publish news in your own editor. I’ll set it up, show you around and support you after launch.</p>
         <a class="text-link mt-5" href="/pricing#add-ons"><span>Add from <Price item="editing" /></span> <ArrowUpRight size={17} /></a>
@@ -69,3 +69,10 @@ const steps = [
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .services > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .services img { height: 4rem; object-fit: contain; object-position: left; }
+  .services p { flex: 1; }
+  .services a { width: 100%; padding-top: 1.25rem; border-top: 2px solid var(--line); justify-content: space-between; }
+</style>

@@ -18,7 +18,7 @@ const views = [desktop, mobile, inside];
 
 <div data-project-preview>
   <button type="button" class="scene" aria-haspopup="dialog" aria-label={`Preview ${name} screenshots`}>
-    <img class="landscape" src={`/illustrations/${scene}.png`} alt="" width="240" height="150" loading="lazy" />
+    <img class="landscape" src={`/illustrations/reef/${scene}.png`} alt="" width="240" height="150" loading="lazy" />
     <span class="desktop">
       <span class="browser-bar" aria-hidden="true"><i></i>{domain}</span>
       <img src={desktop.image} alt={desktop.alt} loading="lazy" />
@@ -93,11 +93,15 @@ const views = [desktop, mobile, inside];
     width: 100%;
     aspect-ratio: 8 / 5;
     overflow: hidden;
-    border-radius: 1rem;
+    border: 2px solid var(--ink);
+    border-radius: .5rem;
+    box-shadow: 4px 4px 0 var(--shadow);
     background: #325279;
     cursor: zoom-in;
   }
-  .landscape { position: absolute; inset: 0; width: 100%; }
+  :global(.work) .scene { border-color: #132d4a; box-shadow: 4px 4px 0 #020e24; }
+  .scene:hover { border-color: var(--color-coral); }
+  .landscape { position: absolute; inset: 0; width: 100%; height: 100%; }
   .desktop, .phone {
     position: absolute;
     background: var(--color-navy);

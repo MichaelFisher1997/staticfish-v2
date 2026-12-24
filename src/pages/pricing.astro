@@ -34,8 +34,8 @@ const questions = [
 
 <Layout title="Pricing | Staticfish" description="See business website prices, monthly hosting, optional editing costs and how payments work.">
   <Header />
-  <main>
-    <PageHero eyebrow="Pricing">
+  <main id="content">
+    <PageHero eyebrow="Pricing" sprite="chest">
       <span slot="title">Website <span class="pixel">pricing.</span></span>
       Business websites and enquiry forms from <strong><Price item="website" /></strong>. Online shops and booking systems quoted separately.
       Hosting and care costs <strong><Price item="hosting" /></strong> and includes SSL, backups, security monitoring and routine maintenance. Content edits are quoted separately.
@@ -43,10 +43,10 @@ const questions = [
     <WebsitePackages />
     <section class="wrap grid items-start gap-10 pb-20 lg:grid-cols-[2fr_3fr] lg:pb-28">
       <h2 class="section-title">Common<br />questions<span class="text-coral">.</span></h2>
-      <div class="divide-y border-y">
+      <div class="divide-y border-y-2 border-ink">
         {questions.map(({title, answer}) => (
           <details class="group">
-            <summary class="flex list-none items-center justify-between gap-4 py-6 text-xl font-bold tracking-tight">
+            <summary class="flex list-none items-center justify-between gap-4 py-6 text-xl font-bold tracking-tight hover:text-ember group-open:text-ember">
               {title}
               <Plus className="shrink-0 transition-transform group-open:rotate-45" />
             </summary>

@@ -3,20 +3,20 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
+import LegalDocument from '../components/LegalDocument.astro';
 ---
 
 <Layout title="Terms of Service | Staticfish" description="Terms of Service for Staticfish web development services.">
   <div class="min-h-screen flex flex-col">
     <Header />
 
-    <main class="flex-1">
-      <PageHero eyebrow="Legal">
+    <main id="content" class="flex-1">
+      <PageHero eyebrow="Legal" sprite="scroll">
         <span slot="title">Terms of <span class="pixel">Service</span></span>
         Last updated: April 2026
       </PageHero>
 
-      <div class="wrap max-w-3xl py-16">
-        <div class="space-y-10 leading-relaxed text-ash sm:text-lg">
+      <LegalDocument sections={{ pricing: "Pricing and payment", scope: "Project scope", ownership: "Ownership", hosting: "Hosting and support", refunds: "Refunds", contact: "Contact" }}>
 
             <div>
               <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-bone">1. Agreement to Terms</h2>
@@ -36,7 +36,7 @@ import PageHero from '../components/PageHero.astro';
               </ul>
             </div>
 
-            <div>
+            <div id="pricing">
               <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-bone">3. Pricing and Payment</h2>
               <p class="mb-3"><strong class="text-bone">Pricing Structure:</strong></p>
               <ul class="mb-5 list-disc space-y-2 pl-6">
@@ -55,7 +55,7 @@ import PageHero from '../components/PageHero.astro';
               </ul>
             </div>
 
-            <div>
+            <div id="scope">
               <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-bone">4. Project Scope and Revisions</h2>
               <p class="mb-3"><strong class="text-bone">What's Included:</strong></p>
               <ul class="mb-5 list-disc space-y-2 pl-6">
@@ -99,7 +99,7 @@ import PageHero from '../components/PageHero.astro';
               </p>
             </div>
 
-            <div>
+            <div id="ownership">
               <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-bone">7. Intellectual Property</h2>
               <p class="mb-3"><strong class="text-bone">Ownership:</strong></p>
               <ul class="list-disc space-y-2 pl-6">
@@ -110,7 +110,7 @@ import PageHero from '../components/PageHero.astro';
               </ul>
             </div>
 
-            <div>
+            <div id="hosting">
               <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-bone">8. Hosting and Ongoing Support</h2>
               <p class="mb-3"><strong class="text-bone">Hosting:</strong></p>
               <ul class="mb-5 list-disc space-y-2 pl-6">
@@ -129,7 +129,7 @@ import PageHero from '../components/PageHero.astro';
               </p>
             </div>
 
-            <div>
+            <div id="refunds">
               <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-bone">9. Refunds and Cancellations</h2>
               <p class="mb-4">
                 Because payment is due after approval and before launch, there is normally no refund situation before launch. If a project is cancelled before approval, no launch will take place and no hosting fees will begin. If payment has been made and the site has launched, any future cancellation only affects ongoing monthly services, not the completed project work.
@@ -167,7 +167,7 @@ import PageHero from '../components/PageHero.astro';
               </p>
             </div>
 
-            <div>
+            <div id="contact">
               <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-bone">14. Contact</h2>
               <p class="mb-5">
                 Questions about these terms? Contact me:
@@ -178,8 +178,7 @@ import PageHero from '../components/PageHero.astro';
               </div>
             </div>
 
-        </div>
-      </div>
+      </LegalDocument>
     </main>
     <Footer />
   </div>

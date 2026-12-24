@@ -37,15 +37,18 @@ const packages = [
 
 <section class="wrap section-pad grid items-stretch gap-7 md:grid-cols-2" aria-label="Website packages">
   {packages.map((item, i) => (
-    <Card pad="lg" class={i === 0 ? "border-2 border-ink" : "bg-secondary"}>
+    <Card pad="lg" class={i === 0 ? "" : "bg-secondary"}>
       <div id={i === 1 ? "add-ons" : undefined} class="flex h-full flex-col items-start">
-        <Eyebrow>{item.label}</Eyebrow>
+        <div class="flex w-full items-center justify-between gap-4">
+          <Eyebrow>{item.label}</Eyebrow>
+          <img src={`/illustrations/reef/${i === 0 ? "shell" : "crab"}.png`} class="h-12 w-16 object-contain" alt="" />
+        </div>
         <h2 class="mt-5 text-3xl lg:text-4xl">{item.name}</h2>
         <p class="mt-4 max-w-md leading-relaxed text-ash">{item.summary}</p>
         <div class="my-7">
           <p class="flex flex-wrap items-baseline gap-2">
             {i === 1 && <span class="font-semibold">From</span>}
-            <strong class="text-5xl font-extrabold tracking-tighter sm:text-6xl">{i === 1 && "+"}<Price item={item.price} /></strong>
+            <strong class="pixel text-5xl text-ember sm:text-6xl">{i === 1 && "+"}<Price item={item.price} /></strong>
             <span class="font-semibold">{i === 0 ? "one-off" : "on top of the build"}</span>
           </p>
           <p class="mt-2 text-ash">

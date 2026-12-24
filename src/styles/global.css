@@ -22,9 +22,9 @@
   --font-display: 'DM Sans', Arial, sans-serif;
   --font-pixel: 'Pixelify Sans', monospace;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --color-navy: #0b223c;
-  --color-coral: #ff7046;
-  --color-foam: #f7fbfd;
+  --color-navy: #081933;
+  --color-coral: #ff784d;
+  --color-foam: #fffdf3;
 }
 
 @theme inline {
@@ -57,32 +57,30 @@
     color-scheme: light;
     --page: var(--color-foam);
     --ink: var(--color-navy);
-    --body: #354e64;
-    --line: #cbdbe4;
+    --body: #30475b;
+    --line: #bad6d3;
     --card: #fff;
-    --tint: #e0f2fc;
-    --link: #006882;
-    --sky: #a9dbfc;
-    --haze: #d1efff;
-    --horizon: #fff7d7;
-    --sea: var(--color-navy);
-    --signal: #138650;
+    --tint: #d5f5eb;
+    --link: #006369;
+    --sky: #a7f1e8;
+    --water: url('/illustrations/reef/lagoon.png');
+    --signal: #007045;
+    --shadow: #afcec7;
   }
 
   html.dark {
     color-scheme: dark;
-    --page: #0d2138;
-    --ink: #f1f7ff;
-    --body: #bed3e5;
-    --line: #30465c;
-    --card: #142e49;
-    --tint: #1b3856;
-    --link: #72e0ed;
-    --sky: #071831;
-    --haze: #1c3b66;
-    --horizon: #775a83;
-    --sea: #091a3c;
+    --page: #0c1e3b;
+    --ink: #f5fcff;
+    --body: #c2d9ec;
+    --line: #3b5b7c;
+    --card: #13294a;
+    --tint: #183c5b;
+    --link: #80f1dc;
+    --sky: #123968;
+    --water: url('/illustrations/reef/lagoon-night.png');
     --signal: #68f5ac;
+    --shadow: #050f27;
   }
 
   * { border-color: var(--line); }
@@ -105,14 +103,15 @@
   }
   p { text-wrap: pretty; }
   button, summary { cursor: pointer; }
-  :focus-visible { outline: 3px solid #e9542f; outline-offset: 5px; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+  ::marker { color: var(--link); }
   ::selection { color: var(--color-navy); background: #ffb28b; }
   img[src*="/illustrations/"], img[src="/favicon.svg"] { image-rendering: pixelated; }
 }
 
 @layer components {
   .wrap {
-    width: min(86%, 77rem);
+    width: min(82%, 74rem);
     margin-inline: auto;
   }
   .section-pad { padding-block: clamp(4rem, 7vw, 7rem); }
@@ -121,10 +120,25 @@
     letter-spacing: -.055em;
   }
   .sky {
-    background: linear-gradient(var(--sky), var(--haze) 66%, var(--horizon));
+    background: var(--sky);
     isolation: isolate;
     position: relative;
   }
+  .sky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--water) center top / max(100%, 60rem) 133%;
+    image-rendering: pixelated;
+  }
+  .reef-panel {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    border-radius: .5rem;
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  .reef-panel > :first-child { margin-top: 0; }
   .eyebrow-pill, .mono-label {
     display: inline-flex;
     align-items: center;
@@ -138,10 +152,11 @@
     width: .55rem;
     height: .55rem;
     background: var(--color-coral);
+    box-shadow: 0 0 0 2px var(--color-navy);
   }
   .status-light {
     background: var(--signal);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 14%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 15%, transparent);
     margin-inline: .25rem .15rem;
   }
   .pixel {
@@ -158,7 +173,7 @@
     text-underline-offset: .35em;
     text-decoration-thickness: 1px;
   }
-  .text-link:hover { text-decoration-thickness: 2px; }
+  .text-link:hover { text-decoration-thickness: 3px; text-decoration-color: var(--color-coral); }
   .text-link svg { transition: transform .2s; }
   .text-link:hover svg { transform: translate(2px,-2px); }
   .glass, .gradient-border {
@@ -174,6 +189,9 @@
   }
   .theme-toggle-sun, .dark .theme-toggle-moon { display: none; }
   .dark .theme-toggle-sun { display: block; }
+  @media (max-width: 64rem) {
+    .wrap { width: 88%; }
+  }
   @media (max-width: 48rem) {
     .wrap { width: calc(100% - 2.75rem); }
   }
